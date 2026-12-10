@@ -1,0 +1,61 @@
+{
+  "schema": "airr-exact-q-certificate-manifest-v1",
+  "c01_ast_audit": [
+    {
+      "file": "fp_iv.py",
+      "sha256": "20710540abf8314cc97a5d91b12b0610b7415f4242e972b9075e12772c481dc9",
+      "lines": 390,
+      "violations": [],
+      "ast_pure": true
+    },
+    {
+      "file": "cert_ball.py",
+      "sha256": "b035dc1232799b254e5948f89924b1a3936d0650a52e17d25da98ed797cba1be",
+      "lines": 900,
+      "violations": [],
+      "ast_pure": true
+    },
+    {
+      "file": "cert_szarek.py",
+      "sha256": "c4f70bc69009e8f61eb11af16a53f93cd251ffd0efff5847b71c8c07be79905a",
+      "lines": 1564,
+      "violations": [],
+      "ast_pure": true
+    },
+    {
+      "file": "verify_zero_float.py",
+      "sha256": "62c1ca58750e00f46457671fd7ba35b96cedc6796dc3c9443273dabaf8c9bb9d",
+      "lines": 131,
+      "violations": [],
+      "ast_pure": true
+    }
+  ],
+  "ball_summary": {
+    "p0_bracket": {
+      "p0_lo": "262650/10000",
+      "p0_hi": "262651/10000",
+      "diff_at_lo": "[-0.000000018906, -0.000000015695]",
+      "diff_at_hi": "[0.000000034523, 0.000000037720]",
+      "ok": true
+    },
+    "n_subintervals": 24,
+    "range": "[2626/100, 100]",
+    "certificate_sha256": "1d30b83472a887e9b92b3bb1cb56b2a58e44ec7f9f49bc1872bafec63dc080dd"
+  },
+  "szarek_summary": {
+    "s0_crossing_barrier": {
+      "crossing_slope_lo": "[0.527887014689, 0.527887014750]",
+      "barrier_16gpp_lo": "[1.785308756368, 1.785308756368]",
+      "barrier_g2_hi": "[1.524381188762, 1.524381188762]",
+      "barrier_J1_plus_2J2_hi": "[-0.014682334153, -0.014682334153]",
+      "ok": true
+    },
+    "n_subintervals": 390,
+    "n_regime2": 197,
+    "n_regime1": 193,
+    "range_qp": "[4, 101]",
+    "range_q": "[101/100, 4/3]",
+    "certificate_sha256": "7e787d24ef27d0c18626e4189d1861c2540137cda72834f4a915397649b69ea2"
+  },
+  "all_verified": true
+}

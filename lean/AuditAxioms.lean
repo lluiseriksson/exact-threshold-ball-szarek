@@ -1,0 +1,20 @@
+import ExactThreshold
+
+#print axioms ExactThreshold.ball_trigamma_numerator_identity
+#print axioms ExactThreshold.ball_crossing_strict_convexity_term
+#print axioms ExactThreshold.szarek_crossing_slope_gt_half
+#print axioms ExactThreshold.ball_endpoint_slope_pos
+#print axioms ExactThreshold.szarek_strict_convexity_cleared
+#print axioms ExactThreshold.szarek_barrier_gp_cancellation
+#print axioms ExactThreshold.szarek_barrier_failure_certified
+#print axioms ExactThreshold.linear_loss_identity_cleared
+#print axioms ExactThreshold.ball_quadratic_loss_identity
+#print axioms ExactThreshold.szarek_Lq_r_cancellation
+#print axioms ExactThreshold.sign_flip_amgm_bound
+#print axioms ExactThreshold.residual_weight_sum_add
+#print axioms ExactThreshold.two_coord_s1_oms1
+#print axioms ExactThreshold.ball_quartic_tail_monotone
+#print axioms ExactThreshold.szarek_quartic_tail_monotone
+#print axioms ExactThreshold.ball_threshold_coverage_margin
+#print axioms ExactThreshold.ball_zero_gap_glue
+#print axioms ExactThreshold.szarek_zero_gap_glue

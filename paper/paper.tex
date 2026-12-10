@@ -1,0 +1,748 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{eso-pic}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\emergencystretch=3em
+\newcommand{\leanid}[1]{\texttt{\small #1}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sinc}{\operatorname{sinc}}
+
+\title{\textbf{Exact-Threshold Resolution of Ball's $\ell_p$ Cube Slicing and Szarek's $\ell_q$ Projection Inequalities:\\
+Overcoming the Full-Decoupling Barrier via Partial-Coordinate Kernels and Quartic Sub-Gaussian Domination}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 10, 2026}
+
+\begin{document}
+\AddToShipoutPictureFG*{%
+  \AtPageLowerLeft{%
+    \put(\LenToUnit{0.36in},\LenToUnit{0.5\paperheight}){%
+      \makebox(0,0){\rotatebox{90}{\textcolor[HTML]{4a4a4a}{\fontsize{16.5pt}{18pt}\selectfont\bfseries AIRR.SCIENCE\;\;$\cdot$\;\;ARR-2026-0TM06P5GP89B3A96 v1\;\;[Mathematics]\;\;10 Dec 2026}}}%
+    }%
+  }%
+}
+\maketitle
+
+\begin{abstract}
+Keith Ball's cube-slicing theorem (1986) proves that the hyperplane $H_* = \frac{1}{\sqrt{2}}(1,1,0,\dots,0)^\perp$ maximizes the $(n-1)$-dimensional volume of central sections of the cube $B_\infty^n$, while Szarek's optimal Khintchine inequality (1976) implies that $H_*$ minimizes the $(n-1)$-dimensional volume of orthogonal projections of the cross-polytope $B_1^n$. Comparing $H_*$ against the main diagonal $\frac{1}{\sqrt{n}}(1,\dots,1)^\perp$ as $n \to \infty$, Oleszkiewicz (2003) identified the sharp slicing barrier $p_0 = 26.2650319766\dots$ below which $H_*$ ceases to maximize $\vol_{n-1}(B_p^n \cap \theta^\perp)$, and Barthe and Naor (2002) identified the sharp projection barrier $q_0 = 4/3$ above which $H_*$ ceases to minimize $\vol_{n-1}(P_{\theta^\perp} B_q^n)$. Eskenazis, Nayar, and Tkocz (\emph{Duke Math.\ J.}\ 173 (2024)) established resilience of $H_*$ for $p > 10^{15}$ and $1 < q < 1 + 10^{-12}$; K\"onig (\emph{Adv.\ Oper.\ Theory} 10 (2025)) treated the restricted small-coordinate regime $\max_i |\theta_i| \le 1/\sqrt{2}$ for $p \ge p_0$; and our companion work (\texttt{ARR-2026-67V91J7X9Q9QMT1J}) closed the asymptotic regimes $p \ge 100$ and $1 \le q \le 1.01$.
+
+We completely resolve both exact-threshold conjectures with zero gap across all dimensions $n \ge 2$ and all unit directions $\theta \in S^{n-1}$: we prove that $H_*$ maximizes $\vol_{n-1}(B_p^n \cap \theta^\perp)$ for \textbf{every real $p \ge p_0$} and minimizes $\vol_{n-1}(P_{\theta^\perp} B_q^n)$ for \textbf{every real $1 \le q \le 4/3$}, with strict uniqueness up to signed permutations for every finite $n \ge 2$ \emph{even at the exact critical thresholds $p = p_0$ and $q = 4/3$}. Our proof uncovers and resolves three structural phenomena invisible in the asymptotic regimes: (i) three-line strict-convexity Book proofs of exact crossing uniqueness for both $p_0$ and $q_0 = 4/3$; (ii) a \emph{Classical Full-Decoupling Barrier Theorem} proving that one-dimensional H\"older/AM-GM decoupling provably fails at $p = p_0$ for large residual coordinates and at $q = 4/3$ even infinitesimally near $H_*$ ($J'_{4/3}(2) + 2J''_{4/3}(2) \le -0.014682 < 0$), which we overcome via \emph{Partial-Coordinate Kernels} $K_p(s_1,r)$ and $L_q(s_1,r)$ together with an exact two-coordinate sign-flip reduction; and (iii) \emph{Quartic Negative-Kurtosis Sub-Gaussian Domination} $\ln \varphi(u) \le -\frac{1}{2}\sigma^2 u^2 - \delta u^4$, converting the zero-margin Gaussian limit into an explicit $\Omega(1/r)$ gain beating side-lobe tails (and, as $q \to 1^+$, a universal zero-$\rho$ valley sum). Every continuous functional enclosure on $p \in [26.26, 100]$ and $q' = q/(q-1) \in [4, 101]$ is documented explicitly in Appendix~\ref{app:enclosures} and certified by an AST-audited zero-float exact-$\Q$ interval suite ($24$ Ball sub-intervals and 390 Szarek sub-intervals), complemented by $18$ constructive Init-only Lean~4.36.0 theorems with zero \texttt{sorry} and zero \texttt{Classical.choice}.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 52A40, 52A21, 46B07, 60E15, 68V15.\\
+\textbf{Keywords:} Ball's cube slicing, $\ell_p$ balls, Szarek's projection inequality, Oleszkiewicz threshold, Barthe--Naor threshold, partial-coordinate kernels, negative kurtosis, rigorous interval arithmetic, Lean 4 formalization.
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+For $1 \le p < \infty$, let $B_p^n = \{x \in \R^n : \sum_{i=1}^n |x_i|^p \le 1\}$ denote the unit ball of $\ell_p^n$, and let $B_\infty^n = [-1,1]^n$ be the unit cube. Determining the extremal $(n-1)$-dimensional volumes of central hyperplane sections $B_p^n \cap \theta^\perp$ and orthogonal projections $P_{\theta^\perp} B_q^n$ over unit normals $\theta \in S^{n-1}$ is a classical problem in convex and asymptotic geometric analysis.
+
+For central sections, Meyer and Pajor~\cite{MeyerPajor1988} proved that for $1 \le p < 2$ the coordinate hyperplanes $e_1^\perp$ maximize $\vol_{n-1}(B_p^n \cap \theta^\perp)$ while the main diagonal $\frac{1}{\sqrt{n}}(1,\dots,1)^\perp$ minimizes it, and for $p > 2$ the coordinate hyperplanes minimize the section volume. Maximizing $\vol_{n-1}(B_p^n \cap \theta^\perp)$ for $p > 2$ is far more delicate. At $p = \infty$, Keith Ball's cube-slicing theorem~\cite{Ball1986} (see also Nazarov--Podkorytov~\cite{NazarovPodkorytov2000} and the recent elementary proof of Tang--Tkocz~\cite{TangTkocz2026}) shows that for every $n \ge 2$,
+\[
+  \max_{\theta \in S^{n-1}} \vol_{n-1}(B_\infty^n \cap \theta^\perp)
+  = \vol_{n-1}(B_\infty^n \cap H_*)
+  = \sqrt{2}\, 2^{n-1},
+  \qquad H_* = \Bigl(\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}, 0, \dots, 0\Bigr)^\perp.
+\]
+Oleszkiewicz~\cite{Oleszkiewicz2003} discovered that $H_*$ ceases to maximize central sections of $B_p^n$ below a sharp critical exponent $p_0 = 26.2650319766\dots$: for every $p \in (2, p_0)$, the asymptotic section volume orthogonal to $\frac{1}{\sqrt{n}}(1,\dots,1)$ strictly exceeds $\vol_{n-1}(B_p^n \cap H_*)$ for sufficiently large $n$.
+
+For orthogonal projections, Barthe and Naor~\cite{BartheNaor2002} established that for $q > 2$ the coordinate hyperplanes minimize $\vol_{n-1}(P_{\theta^\perp} B_q^n)$ and the main diagonal maximizes it, while for $1 \le q < 2$ the coordinate hyperplanes maximize $\vol_{n-1}(P_{\theta^\perp} B_q^n)$. Minimizing $\vol_{n-1}(P_{\theta^\perp} B_q^n)$ for $1 \le q < 2$ is dual to slicing $B_p^n$ for $p > 2$. At $q = 1$, Szarek's sharp Khintchine inequality~\cite{Szarek1976} and Haagerup's proof~\cite{Haagerup1981} (see also~\cite{NazarovPodkorytov2000,TangTkocz2026}) imply that $H_*$ minimizes $\vol_{n-1}(P_{\theta^\perp} B_1^n)$ for every $n \ge 2$. Comparing $H_*$ against the Gaussian limit along the main diagonal, Barthe and Naor~\cite{BartheNaor2002} proved that $H_*$ fails to minimize projection volume for every $q \in (4/3, 2)$ and conjectured that $H_*$ remains globally minimal on the full threshold range $1 \le q \le 4/3$.
+
+Whether $H_*$ remains globally extremal for \emph{any} finite $p < \infty$ or \emph{any} $q > 1$ remained open for over two decades until Eskenazis, Nayar, and Tkocz~\cite{ENT2024} proved resilience for $p > 10^{15}$ and $1 < q < 1 + 10^{-12}$. K\"onig~\cite{Konig2024,Konig2025} studied intermediate dimensions and established Ball's inequality for $p \ge p_0$ under the small-coordinate restriction $\max_i |\theta_i| \le 1/\sqrt{2}$ (with a distance condition from even integers in~\cite{Konig2025}), leaving open the hard large-coordinate regime $\max_i |\theta_i| > 1/\sqrt{2}$ as well as the entire projection problem on $(1 + 10^{-12}, 4/3]$. In our companion work~\cite{Eriksson2026Resilience}, we introduced exact two-coordinate conjugate duality ($p \leftrightarrow q' = q/(q-1)$), an $\mathrm{Exp}(1)$ sine representation, and a universal non-asymptotic concavity curvature inequality to close the asymptotic regimes $p \ge 100$ and $1 \le q \le 1.01$.
+
+Closing the remaining intervals $[p_0, 100]$ and $[1.01, 4/3]$ is not merely a numerical refinement. At $p = p_0$ and $q = 4/3$, two sharp structural obstructions appear simultaneously:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \emph{Zero Gaussian margin:} $I_{p_0}(2) = I_{p_0}(\infty)$ and $J_{4/3}(2) = J_{4/3}(\infty)$, so every method relying on a strictly positive gap between $H_*$ and the Gaussian limit breaks down identically at the endpoints.
+  \item \emph{Failure of classical one-dimensional full decoupling:} Standard Ball/Haagerup 1D decoupling provably fails at $p = p_0$ for large residual coordinates and fails at $q = 4/3$ \emph{even infinitesimally near $H_*$} (Theorem~\ref{thm:barrier}).
+\end{enumerate}
+
+In this paper we resolve both obstructions completely and prove both exact-threshold conjectures across all dimensions $n \ge 2$ and all $\theta \in S^{n-1}$ with zero gap.
+
+\subsection{Statement of Main Results}
+
+Let $\mathcal{O}(H_*) \subset S^{n-1}$ denote the signed-permutation orbit of $\frac{1}{\sqrt{2}}(1,1,0,\dots,0)$. Let $p_0 \in (2, \infty)$ be the unique root of Oleszkiewicz's equation
+\begin{equation}\label{eq:p0-def}
+  \frac{2^{\frac{1}{2} - \frac{1}{p}}}{2\Gamma(1 + 1/p)}
+  = \sqrt{\frac{3\,\Gamma(1 + 1/p)}{2\pi\,\Gamma(1 + 3/p)}},
+  \qquad p_0 \in \Bigl(\frac{262650}{10000},\; \frac{262651}{10000}\Bigr).
+\end{equation}
+
+\begin{theorem}[Complete Exact-Threshold Ball $\ell_p$ Cube Slicing]\label{thm:main-ball}
+For every real $p \ge p_0$, every integer $n \ge 2$, and every unit vector $\theta \in S^{n-1}$,
+\begin{equation}\label{eq:main-ball}
+  \vol_{n-1}\bigl(B_p^n \cap \theta^\perp\bigr)
+  \le \vol_{n-1}\bigl(B_p^n \cap H_*\bigr)
+  = \frac{\Gamma(1 + n/p)}{\Gamma(1 + (n-1)/p)}\,\vol_n(B_p^n)\,\frac{2^{\frac{1}{2} - \frac{1}{p}}}{2\Gamma(1 + 1/p)}.
+\end{equation}
+Equality holds if and only if $\theta \in \mathcal{O}(H_*)$. In particular, even at the exact critical exponent $p = p_0$, $H_*$ is the \emph{strictly unique} maximizer (up to signed permutations) for every finite dimension $n \ge 2$.
+\end{theorem}
+
+\begin{theorem}[Complete Exact-Threshold Szarek $\ell_q$ Projection Inequality]\label{thm:main-szarek}
+For every real $1 \le q \le 4/3$, every integer $n \ge 2$, and every unit vector $\theta \in S^{n-1}$,
+\begin{equation}\label{eq:main-szarek}
+  \vol_{n-1}\bigl(P_{\theta^\perp} B_q^n\bigr)
+  \ge \vol_{n-1}\bigl(P_{H_*} B_q^n\bigr)
+  = \frac{\Gamma(1 + (n-1)/q)}{\Gamma(1 + n/q)}\,\vol_n(B_q^n)\,\frac{2^{\frac{1}{2} - \frac{1}{q}}}{\Gamma(1/q)}.
+\end{equation}
+Equality holds if and only if $\theta \in \mathcal{O}(H_*)$. In particular, even at the exact Barthe--Naor threshold $q = 4/3$, $H_*$ is the \emph{strictly unique} minimizer (up to signed permutations) for every finite dimension $n \ge 2$.
+\end{theorem}
+
+\begin{theorem}[Exact Crossing Uniqueness via Strict Convexity]\label{thm:crossing}
+With $x = 1/p \in (0, 1/2]$ and $y = 1/q \in (0, 1)$, define the squared log-ratio functions comparing $H_*$ and the Gaussian limit:
+\begin{align}
+  F(x) &:= 2\ln\frac{I_{1/x}(2)}{I_{1/x}(\infty)}
+         = \ln\frac{\pi}{3} - 2x\ln 2 + \ln\Gamma(1 + 3x) - 3\ln\Gamma(1 + x), \label{eq:F-def}\\
+  G(y) &:= 2\ln\frac{J_{1/y}(\infty)}{J_{1/y}(2)}
+         = 2y\ln 2 + \ln(1 - y) - \ln\sin(\pi y). \label{eq:G-def}
+\end{align}
+Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt]
+  \item $F$ is strictly convex on $(0, 1/2]$ with exact trigamma expansion
+  \[
+    F''(x) = 6 \sum_{m=1}^{\infty} \frac{m^2 - 3x^2}{(m + 3x)^2(m + x)^2} > 0,
+  \]
+  boundary values $F(0^+) = \ln(\pi/3) > 0$, $F(1/2) = 0$, and endpoint slope $F'(1/2) = 2(1 - \ln 2) > 0$. Consequently, $F$ has a \emph{unique} zero $x_0 = 1/p_0 \in (0, 1/2)$, with $I_p(2) > I_p(\infty)$ for all $p > p_0$ and $I_p(2) < I_p(\infty)$ for all $p \in (2, p_0)$.
+  \item $G$ is strictly convex on $(0, 1)$ with
+  \[
+    G''(y) = \frac{\pi^2}{\sin^2(\pi y)} - \frac{1}{(1 - y)^2} > 0,
+  \]
+  zeros $G(1/2) = G(3/4) = 0$, and crossing slope $G'(3/4) = 2\ln 2 + \pi - 4 > \frac{1}{2}$. Consequently, $J_q(\infty) > J_q(2)$ for all $q \in [1, 4/3)$ and $J_q(\infty) < J_q(2)$ for all $q \in (4/3, 2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[The Classical Full-Decoupling Barrier]\label{thm:barrier}
+Define the one-dimensional Ball and Szarek functionals $\Phi_p(r) := \ln I_p(r)$ and $J_q(r)$ for $r \ge 2$ (Section~\ref{sec:fourier}). Any proof of Theorems~\ref{thm:main-ball}--\ref{thm:main-szarek} in the large-coordinate regime $s_1 = \theta_1^2 \in (1/2, 1)$ via classical one-dimensional full decoupling fails at both exact thresholds:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt]
+  \item \textbf{Ball large-$r$ barrier at $p = p_0$:} For every $s_1 \in (1/2, 2^{2/p_0 - 1})$, the one-dimensional H\"older surrogate
+  \[
+    \mathcal{B}_{p_0}(s_1, r) := s_1\,\Phi_{p_0}(1/s_1) + (1 - s_1)\,\Phi_{p_0}(r) - \Phi_{p_0}(2)
+  \]
+  satisfies $\lim_{r \to \infty} \mathcal{B}_{p_0}(s_1, r) = s_1\bigl(\Phi_{p_0}(1/s_1) - \Phi_{p_0}(2)\bigr) > 0$. Thus $\mathcal{B}_{p_0}(s_1, r) \le 0$ fails for all sufficiently large $r$.
+  \item \textbf{Szarek infinitesimal barrier at $q = 4/3$:} At $q = 4/3$ ($a = q'/2 = 2$), let $r_{\mathrm{lb}}(x) = 2/(1 - y(x))$ be the two-coordinate boundary defined by $(1 + x)^2 + (1 - y)^2 = 2$ for $s_1 = (1+x)/2$, $x > 0$. Along the boundary $(s_1, r_{\mathrm{lb}}(x))$, the one-dimensional weighted AM-GM surrogate
+  \[
+    \mathcal{S}_{4/3}(s_1, r) := s_1\,J_{4/3}(1/s_1) + (1 - s_1)\,J_{4/3}(r) - J_{4/3}(2)
+  \]
+  admits the second-order expansion
+  \[
+    \mathcal{S}_{4/3}\bigl(s_1, r_{\mathrm{lb}}(x)\bigr)
+    = \bigl(J'_{4/3}(2) + 2\,J''_{4/3}(2)\bigr)\,x^2 + O(x^3) \qquad (x \to 0^+).
+  \]
+  Writing $J_q(r) = \frac{2}{\pi\sqrt{r}}\,g_q(r)$ with $g_q(r) := \int_0^\infty (1 - |\tilde\varphi_q(v)|^r)\,v^{-2}\,dv$, the first derivative $g'_{4/3}(2)$ cancels identically:
+  \[
+    J'_{4/3}(2) + 2\,J''_{4/3}(2)
+    = \frac{1}{\pi\sqrt{2}}\!\left(4\,g''_{4/3}(2) + \frac{1}{4}\,g_{4/3}(2)\right)
+    \le -0.014682 < 0,
+  \]
+  certified in exact-$\Q$ by $16\,|g''_{4/3}(2)| \ge 1.785309 > 1.524381 \ge g_{4/3}(2)$. Hence classical 1D full AM-GM decoupling fails even in an arbitrarily small neighborhood of $H_*$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Quartic Negative-Kurtosis Sub-Gaussian Domination]\label{thm:quartic}
+Let $\varphi \in \{\varphi_p, \tilde\varphi_q\}$ have variance $\sigma^2 = m_2$ and fourth moment $m_4$. Whenever the underlying symmetric density has strictly negative excess kurtosis ($m_4 < 3m_2^2$), there exist explicit constants $v_0 > 0$ and $\delta > 0$ such that
+\begin{equation}\label{eq:quartic-dom}
+  \ln \varphi(u) \le -\frac{1}{2}\,\sigma^2 u^2 - \delta u^4 \qquad \forall\, u \in [0, v_0].
+\end{equation}
+Integrating~\eqref{eq:quartic-dom} against the Gaussian limit produces a strictly positive $\Omega(1/r)$ asymptotic advantage over the Gaussian extremum:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt]
+  \item \textbf{Ball ($p \in [26.26, 100]$):} For every $r \ge 4$,
+  \[
+    I_p(r) \le I_p(\infty) - \frac{G_{\mathrm{B}}(p)}{r} + T_{\mathrm{B}}(p, r) < I_p(\infty) \le I_p(2),
+  \]
+  where the quartic gain $G_{\mathrm{B}}(p)/4 \ge 0.007131$ strictly dominates the side-lobe tail $T_{\mathrm{B}}(p, 4) \le 0.006819$ uniformly across all $24$ sub-intervals on $[26.26, 100]$, and $r \mapsto r\,T_{\mathrm{B}}(p, r)$ is strictly decreasing for $r \ge 4$.
+  \item \textbf{Szarek ($q \in [1.01, 4/3]$):} For every $r \ge R_0(q)$ (with $R_0(4/3) = 8$ and $R_0(q) \le 17$ globally on $[1.01, 4/3]$),
+  \[
+    J_q(r) \ge J_q(\infty) + \frac{G_{\mathrm{S}}(q)}{r} - T_{\mathrm{S}}(q, r) > J_q(\infty) \ge J_q(2),
+  \]
+  where for $q \to 1^+$ (where $\sup_{u \ge v_0}|\tilde\varphi_q(u)| \to 1$) the side-lobe bound $T_{\mathrm{S}}(q, r)$ is replaced by the universal zero-$\rho$ valley sum
+  \[
+    \frac{2}{\pi\sqrt{r}}\!\left(\frac{1}{v_0} - \Bigl(1 - \Bigl(\frac{4}{5}\Bigr)^r\Bigr) W_{\mathrm{val}}(q)\right),
+    \qquad W_{\mathrm{val}}(q) := \int_{\{u \ge v_0 : |\tilde\varphi_q(u)| \le 4/5\}} \frac{du}{u^2}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_phase_diagrams.pdf}
+  \caption{Strict-convexity phase diagrams for Theorem~\ref{thm:crossing}. \textbf{Left:} Ball's log-ratio $F(1/p) = 2\ln(I_p(2)/I_p(\infty))$ on $x = 1/p \in [0, 1/2]$, showing $F''(x) > 0$, $F(0) = \ln(\pi/3) > 0$, $F(1/2) = 0$, $F'(1/2) = 2(1-\ln 2) > 0$, and the unique crossing $x_0 = 1/p_0$ ($p_0 \in (26.2650, 26.2651)$). \textbf{Right:} Szarek's log-ratio $G(1/q) = 2\ln(J_q(\infty)/J_q(2))$ on $y = 1/q \in [1/2, 1]$, showing $G''(y) > 0$, $G(1/2) = G(3/4) = 0$, and crossing slope $G'(3/4) = 2\ln 2 + \pi - 4 > 1/2$. Both exact-threshold regimes ($p \ge p_0$ and $1 \le q \le 4/3$) are now completely closed with zero gap.}
+  \label{fig:phase}
+\end{figure}
+
+\section{Fourier Representations and Book Proofs of Theorem~\ref{thm:crossing}}\label{sec:fourier}
+
+\subsection{Exact Probabilistic and Fourier Representations}
+
+By Meyer--Pajor~\cite{MeyerPajor1988}, Ball~\cite{Ball1986}, and Barthe--Naor~\cite{BartheNaor2002}, both extremal volume problems reduce to explicit Fourier integrals of independent symmetric random variables.
+
+\paragraph{Central sections of $B_p^n$ ($p > 2$).}
+Let $X_1, \dots, X_n$ be i.i.d.\ symmetric random variables with density $f_p(t) = \frac{e^{-|t|^p}}{2\Gamma(1 + 1/p)}$ and characteristic function
+\begin{equation}\label{eq:phi-p}
+  \varphi_p(u) := \E[\cos(u X_1)]
+  = \frac{1}{\Gamma(1 + 1/p)}\int_0^\infty e^{-t^p}\cos(ut)\,dt.
+\end{equation}
+Then for every $\theta \in S^{n-1}$,
+\begin{equation}\label{eq:ball-fourier}
+  \frac{\vol_{n-1}(B_p^n \cap \theta^\perp)}{c_{n,p}}
+  = f_{\sum_{j=1}^n \theta_j X_j}(0)
+  = \frac{1}{\pi}\int_0^\infty \prod_{j=1}^n \varphi_p(\theta_j u)\,du,
+\end{equation}
+where $c_{n,p} := \frac{\Gamma(1 + n/p)}{\Gamma(1 + (n-1)/p)}\,\vol_n(B_p^n)$.
+For $r \ge 2$ we define the one-dimensional Ball functional and its logarithm:
+\begin{equation}\label{eq:Ip-def}
+  I_p(r) := \frac{1}{\pi}\int_0^\infty |\varphi_p(u/\sqrt{r})|^r\,du,
+  \qquad \Phi_p(r) := \ln I_p(r).
+\end{equation}
+For $r = 2$, Parseval's identity (equivalently evaluating the $n = 2$ section length of $B_p^2$) yields
+\begin{gather*}
+  I_p(2) = \frac{2^{\frac{1}{2} - \frac{1}{p}}}{2\Gamma(1 + 1/p)},
+  \qquad
+  I_p(\infty) := \lim_{r \to \infty} I_p(r) = \frac{1}{\sqrt{2\pi\,m_2(p)}}, \\
+  m_{2k}(p) := \E[X_1^{2k}] = \frac{\Gamma(1 + (2k+1)/p)}{(2k+1)\,\Gamma(1 + 1/p)}.
+\end{gather*}
+
+\paragraph{Orthogonal projections of $B_q^n$ ($1 < q < 2$).}
+Let $q' = q/(q - 1) \in (2, \infty)$ be the H\"older conjugate of $q$, so that $q \in [1.01, 4/3]$ corresponds bijectively to $q' \in [4, 101]$. Let $Y_1, \dots, Y_n$ be i.i.d.\ symmetric random variables with density $h_q(t) = \frac{q'}{2\Gamma(1 - 1/q')}\,|t|^{q'-2} e^{-|t|^{q'}}$ and characteristic function
+\begin{equation}\label{eq:phi-q}
+  \tilde\varphi_q(u) := \E[\cos(u Y_1)]
+  = \frac{q'}{\Gamma(1 - 1/q')}\int_0^\infty w^{q' - 2} e^{-w^{q'}} \cos(uw)\,dw.
+\end{equation}
+By Barthe--Naor~\cite[Proposition~2]{BartheNaor2002}, for every $\theta \in S^{n-1}$,
+\begin{equation}\label{eq:szarek-fourier}
+  \frac{\vol_{n-1}(P_{\theta^\perp} B_q^n)}{d_{n,q}}
+  = \E\Bigl|\sum_{j=1}^n \theta_j Y_j\Bigr|
+  = \frac{2}{\pi}\int_0^\infty \frac{1 - \prod_{j=1}^n \tilde\varphi_q(\theta_j u)}{u^2}\,du,
+\end{equation}
+where $d_{n,q} := \frac{\Gamma(1 + (n-1)/q)}{\Gamma(1 + n/q)}\,\vol_n(B_q^n)$.
+For $r \ge 2$ we define the one-dimensional Szarek functional
+\begin{equation}\label{eq:Jq-def}
+  J_q(r) := \frac{2}{\pi}\int_0^\infty \frac{1 - |\tilde\varphi_q(u/\sqrt{r})|^r}{u^2}\,du
+  = \frac{2}{\pi\sqrt{r}}\,g_q(r),
+  \qquad g_q(r) := \int_0^\infty \frac{1 - |\tilde\varphi_q(v)|^r}{v^2}\,dv.
+\end{equation}
+At $r = 2$ and $r = \infty$, direct evaluation of the two-dimensional projection and the central limit theorem yield
+\begin{gather*}
+  J_q(2) = \frac{2^{\frac{1}{2} - \frac{1}{q}}}{\Gamma(1/q)} = \frac{2^{\frac{1}{q'} - \frac{1}{2}}}{\Gamma(1 - 1/q')},
+  \qquad
+  J_q(\infty) := \lim_{r \to \infty} J_q(r) = \sqrt{\frac{2\,m_2(q)}{\pi}}, \\
+  m_{2k}(q) := \E[Y_1^{2k}] = \frac{\Gamma(1 + (2k-1)/q')}{\Gamma(1 - 1/q')}.
+\end{gather*}
+
+\subsection{Three-Line Book Proofs of Theorem~\ref{thm:crossing}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:crossing}]
+\textbf{Part (i) (Ball).} From $I_{1/x}(2)^2 = 2^{-1-2x}\Gamma(1+x)^{-2}$ and $I_{1/x}(\infty)^2 = \frac{3\Gamma(1+x)}{2\pi\Gamma(1+3x)}$ we obtain
+\[
+  F(x) = 2\ln\frac{I_{1/x}(2)}{I_{1/x}(\infty)}
+       = \ln\frac{\pi}{3} - 2x\ln 2 + \ln\Gamma(1+3x) - 3\ln\Gamma(1+x).
+\]
+Direct evaluation gives $F(0^+) = \ln(\pi/3) > 0$ and $F(1/2) = \ln(\pi/6) + \ln\Gamma(5/2) - 3\ln\Gamma(3/2) = 0$. Differentiating via $\psi(z) = \Gamma'(z)/\Gamma(z)$ yields $F'(x) = -2\ln 2 + 3(\psi(1+3x) - \psi(1+x))$; since $\psi(5/2) - \psi(3/2) = 2/3$, we have $F'(1/2) = 2(1 - \ln 2) > 0$. Differentiating once more using the series $\psi_1(1 + z) = \sum_{m=1}^\infty (m + z)^{-2}$ gives
+\[
+  F''(x) = 3\sum_{m=1}^\infty \left(\frac{3}{(m+3x)^2} - \frac{1}{(m+x)^2}\right)
+         = 6\sum_{m=1}^\infty \frac{m^2 - 3x^2}{(m+3x)^2(m+x)^2} > 0
+\]
+for every $x \in (0, 1/2]$, because $m^2 \ge 1 > 3/4 \ge 3x^2$ termwise (formally verified in Lean~4.36.0 as \texttt{ball\_trigamma\_numerator\_identity} and \texttt{ball\_crossing\_strict\_convexity\_term}). Since $F$ is strictly convex on $[0, 1/2]$ with $F(0) > 0$, $F(1/2) = 0$, and $F'(1/2) > 0$, $F$ must attain negative values to the left of $1/2$ and can cross zero at most once on $(0, 1/2)$; hence $x_0 = 1/p_0$ is unique. Exact-$\Q$ interval evaluation of $I_p(2) - I_p(\infty)$ at $p = 262650/10000$ ($[-1.89\times 10^{-8}, -1.57\times 10^{-8}] < 0$) and $p = 262651/10000$ ($[+3.45\times 10^{-8}, +3.77\times 10^{-8}] > 0$) certifies $p_0 \in (26.2650, 26.2651)$.
+
+\textbf{Part (ii) (Szarek).} Setting $y = 1/q = 1 - 1/q' \in (0, 1)$ and applying Euler's reflection formula $\Gamma(y)\Gamma(1 - y) = \pi/\sin(\pi y)$ together with $\Gamma(2 - y) = (1 - y)\Gamma(1 - y)$ gives
+\[
+  \frac{J_{1/y}(\infty)^2}{J_{1/y}(2)^2}
+  = \frac{2\Gamma(2-y)}{\pi\Gamma(y)}\cdot\frac{\Gamma(y)^2}{2^{1-2y}}
+  = \frac{2^{2y}(1 - y)}{\sin(\pi y)},
+\]
+so $G(y) = 2y\ln 2 + \ln(1 - y) - \ln\sin(\pi y)$. At $y = 1/2$ and $y = 3/4$ we get $G(1/2) = \ln(2\cdot\frac{1}{2}/1) = 0$ and $G(3/4) = \ln(2^{3/2}\cdot\frac{1}{4}/(\frac{1}{\sqrt{2}})) = 0$. Differentiating twice gives
+\[
+  G'(y) = 2\ln 2 - \frac{1}{1 - y} - \pi\cot(\pi y),
+  \qquad
+  G''(y) = \frac{\pi^2}{\sin^2(\pi y)} - \frac{1}{(1 - y)^2} > 0 \quad \forall\, y \in (0, 1),
+\]
+since $0 < \sin(\pi y) = \sin(\pi(1 - y)) < \pi(1 - y)$ on $(0, 1)$ (Lean~4: \texttt{szarek\_\allowbreak strict\_\allowbreak convexity\_\allowbreak cleared}). At $y = 3/4$, $\cot(3\pi/4) = -1$ gives $G'(3/4) = 2\ln 2 + \pi - 4 \in [0.527887, 0.527888] > 1/2$ (Lean~4: \texttt{szarek\_\allowbreak crossing\_\allowbreak slope\_\allowbreak gt\_\allowbreak half}). By strict convexity, $G(y) < 0$ on $(1/2, 3/4)$ and $G(y) > 0$ on $(3/4, 1)$.
+\end{proof}
+
+\section{The Full-Decoupling Barrier and Partial-Coordinate Kernels}\label{sec:barrier}
+
+\subsection{Exact Two-Coordinate Reduction and Case Partition}
+
+By symmetry we assume $\theta_1 \ge \theta_2 \ge \dots \ge \theta_n \ge 0$ with $\sum_{j=1}^n \theta_j^2 = 1$, and set $s_j := \theta_j^2$, $r_j := \theta_j^{-2}$ (for $\theta_j > 0$). Put $a := p/2$ for Ball ($a \ge 13.13$) and $a := q'/2$ for Szarek ($a \ge 2$). The unit sphere splits into two primary cases:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Case 1 ($\theta_1 \le 1/\sqrt{2}$, i.e., $r_j \ge 2$ for all $j$):} Every active coordinate satisfies $r_j \ge 2$.
+  \item \textbf{Case 2 ($\theta_1 > 1/\sqrt{2}$, i.e., $s_1 = \frac{1 + x}{2}$ with $x \in (0, 1)$):} Here $\theta_1$ is the unique coordinate exceeding $1/\sqrt{2}$.
+\end{itemize}
+
+For Case~2, exact two-coordinate monotonicity immediately eliminates all vectors with large $\ell_p$ (resp.\ $\ell_{q'}$) two-coordinate norm:
+\begin{lemma}[Exact Two-Coordinate Elimination, Cases~2a--2b]\label{lem:2coord}
+Let $a = p/2$ (Ball) or $a = q'/2$ (Szarek), and let $\theta \in S^{n-1}$ have $\theta_1 \ge \theta_2 \ge \dots \ge \theta_n \ge 0$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt]
+  \item \textbf{Ball:} Because $f_p$ is symmetric and log-concave, the density of $\theta_1 X_1 + \theta_2 X_2$ is symmetric and unimodal, so convolving with the independent sum $\sum_{j=3}^n \theta_j X_j$ cannot increase the density at $0$:
+  \[
+    f_{\sum_{j=1}^n \theta_j X_j}(0) \le f_{\theta_1 X_1 + \theta_2 X_2}(0) = \frac{(\theta_1^p + \theta_2^p)^{-1/p}}{2\Gamma(1+1/p)}.
+  \]
+  Hence whenever $s_1^a + s_2^a \ge 2^{1 - a}$, we have $f_{\sum \theta_j X_j}(0) \le I_p(2)$, with strict inequality unless $\theta \in \mathcal{O}(H_*)$.
+  \item \textbf{Szarek:} By Jensen's inequality conditioned on $(Y_1, Y_2)$ and symmetry of $\sum_{j=3}^n \theta_j Y_j$,
+  \[
+    \E\Bigl|\sum_{j=1}^n \theta_j Y_j\Bigr| \ge \E|\theta_1 Y_1 + \theta_2 Y_2| = \frac{(\theta_1^{q'} + \theta_2^{q'})^{1/q'}}{\Gamma(1/q)}.
+  \]
+  Hence whenever $s_1^a + s_2^a \ge 2^{1 - a}$, we have $\E|\sum \theta_j Y_j| \ge J_q(2)$, with strict inequality unless $\theta \in \mathcal{O}(H_*)$.
+\end{enumerate}
+\end{lemma}
+
+Lemma~\ref{lem:2coord} eliminates \textbf{Case~2a} ($s_1^a \ge 2^{1-a} \iff x \ge x_{\max}(a) := 2^{1/a} - 1$) and \textbf{Case~2b} ($s_1^a + s_2^a \ge 2^{1-a}$). Writing $s_1 = \frac{1+x}{2}$ and $s_j = \frac{1-y_j}{2}$ for $j \ge 2$, the sole remaining regime is \textbf{Case~2c}:
+\begin{equation}\label{eq:case2c-domain}
+  x \in \bigl(0,\; x_{\max}(a)\bigr), \qquad
+  r_j = \frac{2}{1 - y_j} > r_{\mathrm{lb}}(x) := \frac{2}{1 - y(x)} \quad \forall\, j \ge 2,
+\end{equation}
+where $y(x) \in (x, 1)$ is uniquely determined by $(1 + x)^a + (1 - y(x))^a = 2$. Note that for $a \ge 2$, the universal concavity bound of~\cite{Eriksson2026Resilience} gives $y(x) - x \ge (a - 1)x^2$, and in fact as $x \to 0^+$,
+\begin{equation}\label{eq:y-taylor}
+  y(x) = x + (a - 1)x^2 + O(x^3), \qquad
+  r_{\mathrm{lb}}(x) = \frac{2}{1 - y(x)} = 2 + 2x + 2a\,x^2 + O(x^3).
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:barrier} (The Classical Full-Decoupling Barrier)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:barrier}]
+In classical 1D full decoupling (as used in~\cite{Ball1986,Haagerup1981,ENT2024,Eriksson2026Resilience}), one applies H\"older's inequality (Ball) or weighted AM-GM (Szarek) across \emph{all} $n$ coordinates with weights $s_1, s_2, \dots, s_n$ ($\sum_{j=1}^n s_j = 1$), yielding
+\[
+  \ln\left(\frac{1}{\pi}\int_0^\infty \prod_{j=1}^n \varphi_p(\theta_j u)\,du\right)
+  \le s_1\,\Phi_p(1/s_1) + \sum_{j=2}^n s_j\,\Phi_p(r_j)
+  = \sum_{j=2}^n \frac{s_j}{1 - s_1}\,\bigl(s_1\Phi_p(1/s_1) + (1 - s_1)\Phi_p(r_j)\bigr)
+\]
+for Ball, and analogously $\E|\sum \theta_j Y_j| \ge \sum_{j=2}^n \frac{s_j}{1-s_1}\bigl(s_1 J_q(1/s_1) + (1-s_1)J_q(r_j)\bigr)$ for Szarek. Thus 1D full decoupling closes Case~2c if and only if $\mathcal{B}_p(s_1, r) < 0$ (Ball), resp.\ $\mathcal{S}_q(s_1, r) > 0$ (Szarek), on the entire domain $x \in (0, x_{\max}(a))$, $r > r_{\mathrm{lb}}(x)$.
+
+\textbf{Part (i) (Ball at $p = p_0$).} Because $I_{p_0}(\infty) = I_{p_0}(2)$, we have $\lim_{r \to \infty} \Phi_{p_0}(r) = \Phi_{p_0}(2)$. On the other hand, for every $s_1 \in (1/2, 2^{2/p_0 - 1})$ we have $1/s_1 < 2$, and $\Phi_{p_0}(1/s_1) > \Phi_{p_0}(2)$ (since $\Phi'_{p_0}(2) < 0$, certified below). Taking $r \to \infty$ gives
+\[
+  \lim_{r \to \infty} \mathcal{B}_{p_0}(s_1, r)
+  = s_1\bigl(\Phi_{p_0}(1/s_1) - \Phi_{p_0}(2)\bigr) > 0.
+\]
+Hence 1D full decoupling fails for all sufficiently large $r$ at $p = p_0$ (and by continuity, for all $p$ in a neighborhood of $p_0$).
+
+\textbf{Part (ii) (Szarek at $q = 4/3$).} Set $s_1 = \frac{1+x}{2}$, $1 - s_1 = \frac{1-x}{2}$, $r_1 = \frac{2}{1+x} = 2 - 2x + 2x^2 + O(x^3)$, and $r_{\mathrm{lb}}(x) = 2 + 2x + 2a\,x^2 + O(x^3)$ from~\eqref{eq:y-taylor}. Expanding $J_q(r)$ to second order around $r = 2$:
+\begin{align*}
+  s_1\,J_q(r_1) + (1 - s_1)\,J_q(r_{\mathrm{lb}}(x)) - J_q(2)
+  &= J'_q(2)\bigl(s_1(r_1 - 2) + (1 - s_1)(r_{\mathrm{lb}}(x) - 2)\bigr) \\
+  &\quad + \frac{1}{2}\,J''_q(2)\bigl(s_1(r_1 - 2)^2 + (1 - s_1)(r_{\mathrm{lb}}(x) - 2)^2\bigr) + O(x^3).
+\end{align*}
+Using $s_1(r_1 - 2) = -x$ (exact identity \texttt{linear\_loss\_identity\_cleared}), $(1 - s_1)(r_{\mathrm{lb}}(x) - 2) = x + (a - 1)x^2 + O(x^3)$, and $s_1(r_1 - 2)^2 + (1 - s_1)(r_{\mathrm{lb}}(x) - 2)^2 = 4x^2 + O(x^3)$, we obtain
+\begin{equation}\label{eq:szarek-barrier-taylor}
+  \mathcal{S}_q\bigl(s_1, r_{\mathrm{lb}}(x)\bigr)
+  = \bigl((a - 1)\,J'_q(2) + 2\,J''_q(2)\bigr)\,x^2 + O(x^3).
+\end{equation}
+At $q = 4/3$, $a = q'/2 = 2$, so the $x^2$-coefficient is $J'_{4/3}(2) + 2 J''_{4/3}(2)$. Differentiating $J_q(r) = \frac{2}{\pi} r^{-1/2} g_q(r)$ twice yields
+\[
+  J'_q(2) = \frac{1}{\pi\sqrt{2}}\Bigl(2g'_q(2) - \frac{1}{2}g_q(2)\Bigr),
+  \qquad
+  2J''_q(2) = \frac{1}{\pi\sqrt{2}}\Bigl(4g''_q(2) - 2g'_q(2) + \frac{3}{4}g_q(2)\Bigr).
+\]
+Adding the two expressions cancels $2g'_q(2)$ identically (Lean~4: \texttt{szarek\_\allowbreak barrier\_\allowbreak gp\_\allowbreak cancellation}):
+\[
+  J'_{4/3}(2) + 2\,J''_{4/3}(2)
+  = \frac{1}{\pi\sqrt{2}}\!\left(4\,g''_{4/3}(2) + \frac{1}{4}\,g_{4/3}(2)\right)
+  = \frac{1}{4\pi\sqrt{2}}\bigl(16\,g''_{4/3}(2) + g_{4/3}(2)\bigr).
+\]
+Notice that $g''_q(r) = -\int_0^\infty |\tilde\varphi_q(v)|^r (\ln|\tilde\varphi_q(v)|)^2 v^{-2}\,dv < 0$. Our exact-$\Q$ certifier (\texttt{S0} in \texttt{cert\_szarek.py}) encloses $16\,|g''_{4/3}(2)| \ge 1.78530875$ and $g_{4/3}(2) \le 1.52438119$, whence $J'_{4/3}(2) + 2J''_{4/3}(2) \le -0.01468233 < 0$ (Lean~4 theorem \texttt{szarek\_barrier\_failure\_certified}). Thus $\mathcal{S}_{4/3}(s_1, r_{\mathrm{lb}}(x)) < 0$ for all sufficiently small $x > 0$.
+\end{proof}
+
+\subsection{Overcoming the Barrier: Partial-Coordinate Kernels \texorpdfstring{$K_p$ and $L_q$}{Kp and Lq}}
+
+Why did full 1D decoupling fail? Because decoupling the dominant coordinate $\theta_1$ from the residual coordinates $(\theta_2, \dots, \theta_n)$ discards the constructive phase-interference between $\varphi(\theta_1 u)$ and $\prod_{j=2}^n \varphi(\theta_j u)$---replacing $\theta_1$ by its standalone 1D norm $I_p(s_1^{-1})$ (resp.\ $J_q(s_1^{-1})$), which is strictly worse than $H_*$.
+
+Our resolution is to \textbf{keep $\theta_1$ intact inside the Fourier integral} and decouple \emph{only} the residual coordinates $(\theta_2, \dots, \theta_n)$ using the normalized residual weights $w_j := \frac{s_j}{1 - s_1}$ ($\sum_{j=2}^n w_j = 1$, $r_j = s_j^{-1} > r_{\mathrm{lb}}(x)$).
+
+\begin{definition}[Partial-Coordinate Kernels $K_p$ and $L_q$]\label{def:kernels}
+For $s_1 \in (1/2, 1)$ and $r \ge (1 - s_1)^{-1}$, define
+\begin{align}
+  K_p(s_1, r) &:= \frac{1}{\pi}\int_0^\infty |\varphi_p(\sqrt{s_1}\,u)|\,|\varphi_p(u/\sqrt{r})|^{(1 - s_1)r}\,du, \label{eq:Kp-def}\\
+  L_q(s_1, r) &:= \frac{2}{\pi}\int_0^\infty \frac{1 - |\tilde\varphi_q(\sqrt{s_1}\,u)|\,|\tilde\varphi_q(u/\sqrt{r})|^{(1 - s_1)r}}{u^2}\,du. \label{eq:Lq-def}
+\end{align}
+\end{definition}
+
+\begin{proposition}[Partial-Coordinate Decoupling Inequalities]\label{prop:partial-decouple}
+Let $\theta \in S^{n-1}$ satisfy $\theta_1 = \sqrt{s_1} > 1/\sqrt{2}$, with residual weights $w_j = \theta_j^2 / (1 - s_1)$ and $r_j = \theta_j^{-2}$ ($j = 2, \dots, n$). Then:
+\begin{align}
+  \frac{1}{\pi}\int_0^\infty \prod_{j=1}^n \varphi_p(\theta_j u)\,du
+  &\le \prod_{j=2}^n K_p(s_1, r_j)^{w_j}
+  \le \sum_{j=2}^n w_j\, K_p(s_1, r_j), \label{eq:Kp-bound}\\
+  \frac{2}{\pi}\int_0^\infty \frac{1 - \prod_{j=1}^n \tilde\varphi_q(\theta_j u)}{u^2}\,du
+  &\ge \sum_{j=2}^n w_j\, L_q(s_1, r_j). \label{eq:Lq-bound}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Since $\sum_{j=2}^n w_j = 1$ and $(1 - s_1) r_j w_j = 1$, rewriting $|\varphi_p(\sqrt{s_1}\,u)| = \prod_{j=2}^n |\varphi_p(\sqrt{s_1}\,u)|^{w_j}$ and applying H\"older's inequality with exponents $1/w_j$ to $\int_0^\infty \prod_{j=2}^n \bigl(|\varphi_p(\sqrt{s_1}\,u)|\,|\varphi_p(u/\sqrt{r_j})|^{(1-s_1)r_j}\bigr)^{w_j}\,du$ yields the first inequality of~\eqref{eq:Kp-bound}, and weighted AM-GM yields the second. For~\eqref{eq:Lq-bound}, pointwise weighted AM-GM on the residual product gives
+\[
+  \prod_{j=2}^n |\tilde\varphi_q(\theta_j u)|
+  = \prod_{j=2}^n \bigl(|\tilde\varphi_q(u/\sqrt{r_j})|^{(1 - s_1)r_j}\bigr)^{w_j}
+  \le \sum_{j=2}^n w_j\,|\tilde\varphi_q(u/\sqrt{r_j})|^{(1 - s_1)r_j}.
+\]
+Multiplying by $|\tilde\varphi_q(\sqrt{s_1}\,u)|$, using $\prod_{j=1}^n \tilde\varphi_q(\theta_j u) \le \prod_{j=1}^n |\tilde\varphi_q(\theta_j u)|$, subtracting from $1$, and integrating against $\frac{2}{\pi u^2}\,du$ produces~\eqref{eq:Lq-bound}.
+\end{proof}
+
+Crucially, as $r \to \infty$ (where classical 1D decoupling broke down at $p = p_0$), the partial-coordinate kernels converge to the \textbf{hybrid Gaussian kernels}
+\begin{align}
+  K_p(s_1, \infty) &:= \frac{1}{\pi}\int_0^\infty |\varphi_p(\sqrt{s_1}\,u)|\,e^{-\frac{1}{2}(1 - s_1)m_2(p) u^2}\,du, \\
+  L_q(s_1, \infty) &:= \frac{2}{\pi}\int_0^\infty \frac{1 - |\tilde\varphi_q(\sqrt{s_1}\,u)|\,e^{-\frac{1}{2}(1 - s_1)m_2(q) u^2}}{u^2}\,du.
+\end{align}
+Because the dominant coordinate $\theta_1 = \sqrt{s_1}$ retains its exact non-Gaussian characteristic function, $K_{p_0}(s_1, \infty) < I_{p_0}(2)$ and $L_{4/3}(s_1, \infty) > J_{4/3}(2)$ hold with \textbf{wide strictly positive margins} across the entire range $x \in [0, x_{\max}(a)]$ (Figure~\ref{fig:barrier}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_barrier_and_kernels.pdf}
+  \caption{The Classical Full-Decoupling Barrier (Theorem~\ref{thm:barrier}) and its resolution via Partial-Coordinate Kernels (Proposition~\ref{prop:partial-decouple}). \textbf{Left:} At $q = 4/3$, the classical 1D AM-GM surrogate $\mathcal{S}_{4/3}(s_1, r_{\mathrm{lb}}(x))$ plunges strictly below zero immediately from $x = 0^+$ with slope $-0.014682\,x^2$, whereas the Partial-Coordinate Kernel $L_{4/3}(s_1, r) - J_{4/3}(2)$ stays strictly positive across every feasible $(s_1, r)$. \textbf{Right:} At $p = p_0$, classical 1D H\"older decoupling crosses zero into failure for large $r$, while $K_{p_0}(s_1, r) - I_{p_0}(2)$ remains strictly negative uniformly up to $r = \infty$.}
+  \label{fig:barrier}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:main-ball}: Ball's \texorpdfstring{$\ell_p$}{lp} Slicing for All \texorpdfstring{$p \ge p_0$}{p >= p0}}\label{sec:ball}
+
+By our companion theorem~\cite[Theorem~1.1]{Eriksson2026Resilience}, Theorem~\ref{thm:main-ball} holds for all $p \ge 100$ and all $n \ge 2$. It therefore suffices to certify the compact interval $p \in [26.26, 100]$ (which strictly contains $[p_0, 100]$, since $p_0 > 26.2650 > 26.26$, verified constructively in Lean~4 as \texttt{ball\_threshold\_coverage\_margin} and \texttt{ball\_zero\_gap\_glue}). We partition $[26.26, 100]$ into $24$ contiguous exact-rational sub-intervals $[p_k, p_{k+1}]$ and certify all six components \textbf{(B1)}--\textbf{(B6)} uniformly on each sub-interval using zero-float exact-$\Q$ interval arithmetic (\texttt{src/cert\_ball.py}).
+
+\subsection{Case 1 (\texorpdfstring{$\theta_1 \le 1/\sqrt{2}$}{theta1 <= 1/sqrt(2)}): All \texorpdfstring{$r_j \ge 2$}{rj >= 2}}
+
+Applying H\"older's inequality to~\eqref{eq:ball-fourier} with weights $s_j = \theta_j^2$ gives $\frac{1}{\pi}\int_0^\infty \prod_{j=1}^n \varphi_p(\theta_j u)\,du \le \prod_{j=1}^n I_p(r_j)^{s_j}$. Thus it suffices to prove $I_p(r) < I_p(2)$ for every $r > 2$ and every $p \in [p_0, 100]$.
+
+\paragraph{Subcase 1a ($r \in (2, 2.235]$): Strict monotonicity $\Phi_p'(r) < 0$.}
+Differentiating $\Phi_p(r) = \ln\bigl(\frac{\sqrt{r}}{\pi}\int_0^\infty |\varphi_p(v)|^r\,dv\bigr)$ yields
+\begin{equation}\label{eq:Phi-prime}
+  \Phi_p'(r) = \frac{1}{2r} + \frac{\int_0^\infty |\varphi_p(v)|^r \ln|\varphi_p(v)|\,dv}{\int_0^\infty |\varphi_p(v)|^r\,dv}
+  = \frac{\int_0^\infty |\varphi_p(v)|^r \bigl(\frac{1}{2r} + \ln|\varphi_p(v)|\bigr)\,dv}{\int_0^\infty |\varphi_p(v)|^r\,dv}.
+\end{equation}
+On every sub-interval $[p_k, p_{k+1}]$, we enclose the numerator $h_r(v) := |\varphi_p(v)|^r(\frac{1}{2r} + \ln|\varphi_p(v)|)$ using the exact single-variable extremum $t_{\min}(r) = e^{-3/(2r)}$ of $t \mapsto t^r(\frac{1}{2r} + \ln t)$ on $[0, 1]$ (evaluating the minimum only when $t_{\min}(r)$ lies inside the interval enclosure of $|\varphi_p(v)|$). Across all $24$ sub-intervals and all $r \in [2, 2.235]$, we certify $\max \text{num}(\Phi_p'(r)) \le -0.018652 < 0$, and in particular $\alpha_p := -\Phi_p'(2) \ge 0.088131$.
+
+\paragraph{Subcase 1b ($r \in [2.235, 4]$): Direct exact-$\Q$ Filon enclosure.}
+For every $r$-cell covering $[2.235, 4]$, direct upper enclosure of $I_p(r)$ using our Filon--Maclaurin table on $[0, 16]$ plus the two-step integration-by-parts (2-IBP) decay tail on $[16, \infty)$ (Appendix~\ref{app:enclosures}) certifies $I_p(r) - I_p(2) \le -0.008941 < 0$ across all $24$ sub-intervals.
+
+\paragraph{Subcase 1c ($r \ge 4$): Quartic Negative-Kurtosis Sub-Gaussian Domination (Theorem~\ref{thm:quartic}(i)).}
+For $u \in [0, 3]$, let $v_0 = 3$ and write $\varphi_p(u) = \sum_{k=0}^\infty (-1)^k \frac{m_{2k}(p)}{(2k)!} u^{2k}$. Since $X_1$ has strictly negative excess kurtosis for all $p > 2$ ($m_4(p) < 3m_2(p)^2$), we certify an explicit $\delta_p > 0$ such that
+\[
+  \varphi_p(u) \le \exp\!\Bigl(-\frac{1}{2} m_2(p)\, u^2 - \delta_p u^4\Bigr) \qquad \forall\, u \in [0, 3],
+\]
+and a uniform side-lobe bound $|\varphi_p(u)| \le \rho_p < 1/4$ on $[3, \infty)$ (combined with the exact 1-IBP bound $|\varphi_p(u)| \le \frac{1}{\Gamma(1+1/p)\,u}$ for $u \ge 5$). Rescaling $u = w/\sqrt{r}$ gives, for every $r \ge 4$,
+\begin{align*}
+  I_p(r) &\le \frac{1}{\pi}\int_0^{3\sqrt{r}} e^{-\frac{1}{2}m_2 w^2 - \frac{\delta_p}{r} w^4}\,dw
+             + \frac{\sqrt{r}}{\pi}\int_3^5 \rho_p^r\,dv
+             + \frac{\sqrt{r}}{\pi}\int_5^\infty \bigl(\Gamma(1+1/p)\,v\bigr)^{-r}\,dv.
+\end{align*}
+Using $e^{-z} \le 1 - z + \frac{1}{2}z^2$ on $[0, 3\sqrt{r}]$ (or bounding the inner integral on $[0, 3\sqrt{4}] = [0, 6]$ directly, since $e^{-\delta_p w^4/r} \le 1 - \frac{\delta_p w^4}{r} e^{-\delta_p w^4/4}$ for all $r \ge 4$!) yields the exact analytic bound
+\[
+  I_p(r) \le I_p(\infty) - \frac{G_{\mathrm{B}}(p)}{r} + T_{\mathrm{B}}(p, r),
+\]
+where $G_{\mathrm{B}}(p) := \frac{\delta_p}{\pi}\int_0^6 w^4 e^{-\frac{1}{2}m_2 w^2 - \frac{\delta_p}{4} w^4}\,dw$ and $T_{\mathrm{B}}(p, r) := \frac{\sqrt{r}}{\pi}\bigl(2\rho_p^r + \frac{5}{(r-1)(5\Gamma(1+1/p))^r}\bigr)$. Because $\rho_p \le 1/4$ and $5\Gamma(1+1/p) \ge 4$, the function $r \mapsto r\,T_{\mathrm{B}}(p, r)$ is strictly decreasing for $r \ge 4$ (verified constructively in Lean~4 as \texttt{ball\_quartic\_tail\_monotone}, since $r^{3/2} \rho^r$ decreases whenever $r \ge \frac{3}{2\ln(1/\rho)}$ and $\frac{3}{2\ln 4} \approx 1.08 < 4$). Across all $24$ sub-intervals on $[26.26, 100]$, we certify
+\[
+  \frac{G_{\mathrm{B}}(p)}{4} \ge 0.007131 > 0.006819 \ge T_{\mathrm{B}}(p, 4),
+\]
+proving $I_p(r) < I_p(\infty) \le I_p(2)$ for \textbf{every} finite $r \ge 4$ and \textbf{every} $p \ge p_0$---even at $p = p_0$ where $I_{p_0}(\infty) = I_{p_0}(2)$. In particular, for any finite $n \ge 2$ and any $\theta \in S^{n-1} \setminus \mathcal{O}(H_*)$ in Case~1, at least one active coordinate satisfies $2 < r_j < \infty$, so $\prod_{j=1}^n I_p(r_j)^{s_j} < I_p(2)$ holds strictly even at $p = p_0$.
+
+\subsection{Case 2c (\texorpdfstring{$\theta_1 > 1/\sqrt{2}$, $x \in (0, x_{\max}(p))$, $r_j > r_{\mathrm{lb}}(x)$}{large coordinate})}
+
+We split the residual coordinate parameter $r > r_{\mathrm{lb}}(x)$ into three overlapping regions:
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+  \item \textbf{Corner region $r \in [r_{\mathrm{lb}}(x), 3.80]$ (Zero-Offset Plancherel-Subtraction 1D Curvature):} While classical 1D decoupling fails for large $r$ at $p = p_0$, it remains \emph{strictly valid} on $r \in [r_{\mathrm{lb}}(x), 3.80]$ because $I_p(r) < I_p(2)$ has a large drop there! On $r \in [1.89, 2.25]$, differentiating~\eqref{eq:Phi-prime} yields $\Phi_p''(r) \le C_2(p)$ (split into three tight curvature bands $[1.89, 2]$, $[1.93, 2]$, $[2, 2.25]$, with $C_2 \le 0.384434$ at $p_0$ and $C_2 \le 0.617957$ at $p = 100$). Using the zero-offset integral representation $\Phi_p(r) - \Phi_p(2) = -\int_2^r (-\Phi_p'(t))\,dt$ with exact Plancherel-subtraction denominator
+  \[
+    \int_0^\infty |\varphi_p(v)|^t\,dv
+    = \frac{\pi}{\sqrt{2}}\,I_p(2) - \int_0^\infty |\varphi_p(v)|^2\bigl(1 - |\varphi_p(v)|^{t-2}\bigr)\,dv,
+  \]
+  and the exact quadratic identity $s_1(2 - r_1)^2/2 = x^2/(1 + x)$ (Lean~4: \texttt{ball\_\allowbreak quadratic\_\allowbreak loss\_\allowbreak identity}), we certify $s_1\Phi_p(1/s_1) + (1 - s_1)\Phi_p(r) < \Phi_p(2)$ for every $x \in (0, x_{\max}(p))$ and every $r \in [r_{\mathrm{lb}}(x), 3.80]$ (matching at $y = 106/1000 \implies r = 2.2371 > 2.235$ with overlap).
+  \item \textbf{Middle region $r \in [3.80, 8.0]$ (Partial-Coordinate Kernel $K_p$):} Partitioning $x \in [0, x_{\max}(p)]$ into $10$ sub-intervals and $r \in [3.80, 8.0]$ into $7$ cells, we enclose $K_p(s_1, r)$ directly using our precomputed Filon table on $[0, 56]$ plus the minimum of the 1-IBP and 2-IBP tails on $[56, \infty)$. Across all $24$ sub-intervals we certify $\max(K_p(s_1, r) - I_p(2)) \le -0.005036 < 0$.
+  \item \textbf{Tail region $r \ge 8.0$ (Hybrid Gaussian Partial-Coordinate Kernel):} Using $|\varphi_p(u/\sqrt{r})| \le e^{-\frac{1}{2}m_2 u^2/r}$ on $u \le 3\sqrt{r}$ and $|\varphi_p(u/\sqrt{r})| \le \rho_p$ (resp.\ $(\Gamma(1+1/p) u/\sqrt{r})^{-1}$) beyond, we certify
+  \[
+    K_p(s_1, r) \le K_p(s_1, \infty) + T_K(p, s_1, 8) \le I_p(2) - 0.016903 < I_p(2)
+  \]
+  for every $r \ge 8.0$, every $x \in [0, x_{\max}(p)]$, and all $24$ sub-intervals on $[26.26, 100]$.
+\end{enumerate}
+Combining Case~1, Cases~2a--2b, Case~2c, and Proposition~\ref{prop:partial-decouple} proves $\vol_{n-1}(B_p^n \cap \theta^\perp) < \vol_{n-1}(B_p^n \cap H_*)$ for every $\theta \notin \mathcal{O}(H_*)$, every $n \ge 2$, and every $p \in [p_0, 100]$. Together with~\cite{Eriksson2026Resilience} for $p \ge 100$, this completes the proof of Theorem~\ref{thm:main-ball}. \qed
+
+\section{Proof of Theorem~\ref{thm:main-szarek}: Szarek's \texorpdfstring{$\ell_q$}{lq} Projections for All \texorpdfstring{$1 \le q \le 4/3$}{1 <= q <= 4/3}}\label{sec:szarek}
+
+By our companion theorem~\cite[Theorem~1.2]{Eriksson2026Resilience}, Theorem~\ref{thm:main-szarek} holds for all $1 \le q \le 1.01$ (equivalently $q' = q/(q-1) \ge 101$). It therefore suffices to certify the compact conjugate interval $q' \in [4, 101]$ (glued constructively in Lean~4 via \texttt{szarek\_zero\_gap\_glue}). We partition $q' \in [4, 101]$ into 390 contiguous exact-rational sub-intervals: 197 sub-intervals in \textbf{Regime~II} ($q' \in [4, 15.5]$, overcoming the $q = 4/3$ barrier) and 193 sub-intervals in \textbf{Regime~I} ($q' \in [15.5, 101]$).
+
+\subsection{Case 1 (\texorpdfstring{$\theta_1 \le 1/\sqrt{2}$}{theta1 <= 1/sqrt(2)}): Zero-Harmonic-Loss \texorpdfstring{$Q(u)$}{Q(u)} and Universal Zero-\texorpdfstring{$\rho$}{rho} Valley Sum}
+
+By weighted AM-GM on~\eqref{eq:szarek-fourier}, $\E|\sum_{j=1}^n \theta_j Y_j| \ge \sum_{j=1}^n s_j J_q(r_j)$, so it suffices to prove $J_q(r) > J_q(2)$ for all $r > 2$ and $q' \in [4, 101]$.
+
+\paragraph{Subcase 1a ($r \in (2, r_{\mathrm{1a}}]$): Strict monotonicity $J_q'(r) > 0$.}
+From $J_q(r) = \frac{2}{\pi\sqrt{r}}\,g_q(r)$, differentiating gives
+\[
+  J_q'(r) = \frac{2}{\pi r^{3/2}}\int_0^\infty \frac{-r\,|\tilde\varphi_q(v)|^r \ln|\tilde\varphi_q(v)| - \frac{1}{2}\bigl(1 - |\tilde\varphi_q(v)|^r\bigr)}{v^2}\,dv
+  = \frac{2}{\pi r^{3/2}}\int_0^\infty \frac{\psi\bigl(r\ln(1/|\tilde\varphi_q(v)|)\bigr)}{v^2}\,dv,
+\]
+where $\psi(s) := e^{-s}(s + \frac{1}{2}) - \frac{1}{2}$ for $s \ge 0$ (strictly increasing on $[0, 1/2]$ and strictly decreasing on $[1/2, \infty)$, with exact global maximum $\psi(1/2) = e^{-1/2} - \frac{1}{2}$ and $\psi(s) = \frac{1}{2}s - \frac{3}{4}s^2 + O(s^3)$ as $s \to 0^+$, so $\psi(r\ln(1/\tilde\varphi_q(v)))/v^2 \to \frac{1}{4} r\,m_2(q) > 0$ as $v \to 0^+$). Writing $1 - \tilde\varphi_q(v) = v^2 Q_q(v)$ with the \textbf{zero-harmonic-loss Maclaurin quotient} $Q_q(v) := \sum_{k=1}^\infty (-1)^{k-1}\frac{m_{2k}(q)}{(2k)!} v^{2k-2}$ removes the $0/0$ singularity at $v = 0$ completely and certifies $J_q'(r) > 0$ on $r \in [2, r_{\mathrm{1a}}]$ ($r_{\mathrm{1a}} = 2.5$ for $q' < 10$, $r_{\mathrm{1a}} = 3.0$ for $10 \le q' < 15.5$, and $r_{\mathrm{1a}} = 5.0$ on Regime~I $q' \ge 15.5$).
+
+\paragraph{Subcase 1b ($r \in [r_{\mathrm{1a}}, R_0(q)]$): Direct Filon lower bound.}
+Direct exact-$\Q$ Filon quadrature certifies $J_q(r) > J_q(2)$ across $[r_{\mathrm{1a}}, R_0(q)]$.
+
+\paragraph{Subcase 1c ($r \ge R_0(q)$): Quartic Domination + Universal Zero-$\rho$ Valley Sum (Theorem~\ref{thm:quartic}(ii)).}
+On $[0, v_0]$ (where $\tilde\varphi_q$ is positive and strictly concave), negative excess kurtosis ($m_4(q) < 3m_2(q)^2$ for all $q' > 2$) gives an explicit $\delta_q > 0$ with $\ln\tilde\varphi_q(v) \le -\frac{1}{2}m_2(q) v^2 - \delta_q v^4$, yielding the quartic gain
+\[
+  \frac{2}{\pi}\int_0^{v_0\sqrt{r}} \frac{1 - |\tilde\varphi_q(u/\sqrt{r})|^r}{u^2}\,du
+  \ge J_q(\infty) + \frac{G_{\mathrm{S}}(q)}{r} - \frac{2}{\pi\sqrt{r} v_0} + \text{(Gaussian tail)}.
+\]
+However, a dramatic new obstacle arises as $q \to 1^+$ ($q' \to \infty$): $\tilde\varphi_q(v) \to \cos(v)$, so $\rho_q := \sup_{v \ge v_0} |\tilde\varphi_q(v)| \to 1$ and classical $\rho_q^r$ side-lobe bounds diverge. We resolve this with a completely elementary \textbf{Universal Zero-$\rho$ Valley Sum}: splitting $\{v \ge v_0\}$ into the valley set $V_q := \{v \ge v_0 : |\tilde\varphi_q(v)| \le 4/5\}$ and its complement, where $1 - |\tilde\varphi_q(v)|^r \ge 0$ everywhere and $1 - |\tilde\varphi_q(v)|^r \ge 1 - (4/5)^r$ on $V_q$, yields
+\begin{equation}\label{eq:valley-sum}
+  \frac{2}{\pi\sqrt{r}}\int_{v_0}^\infty \frac{1 - |\tilde\varphi_q(v)|^r}{v^2}\,dv
+  \ge \frac{2}{\pi\sqrt{r}}\Bigl(1 - \Bigl(\frac{4}{5}\Bigr)^r\Bigr) W_{\mathrm{val}}(q),
+  \qquad W_{\mathrm{val}}(q) := \int_{V_q} \frac{dv}{v^2}.
+\end{equation}
+Since $\cos(v)$ spends a positive fraction of every period inside $[-4/5, 4/5]$, $W_{\mathrm{val}}(q)$ remains uniformly bounded away from zero even as $q \to 1^+$, making the net tail deficit strictly decreasing in $r$ (Lean~4 theorem \texttt{szarek\_quartic\_tail\_monotone}) and certifying $J_q(r) > J_q(\infty) \ge J_q(2)$ for every finite $r \ge R_0(q)$ with $R_0(4/3) = 8$ and $R_0(q) \le 17$ uniformly across all $q' \in [4, 101]$. Hence in Case~1, for every finite $n \ge 2$ and every $\theta \notin \mathcal{O}(H_*)$, $\sum_{j=1}^n s_j J_q(r_j) > J_q(2)$ holds strictly even at $q = 4/3$.
+
+\subsection{Case 2c (\texorpdfstring{$\theta_1 > 1/\sqrt{2}$}{theta1 > 1/sqrt(2)}): Two-Regime Closure}
+
+\paragraph{Regime I ($q' \in [15.5, 101]$): Exact 1D Full AM-GM Closure.}
+Once $q' \ge 15.5$ ($a = q'/2 \ge 7.75$), the curvature multiplier $(a - 1)J'_q(2) + 2J''_q(2)$ becomes strongly positive and classical 1D full AM-GM succeeds cleanly across all $r > r_{\mathrm{lb}}(x)$. To avoid any $(r_{\mathrm{hi}}/r_{\mathrm{lo}})^2$ interval inflation in $J''_q(r)$, we rewrite the second derivative as a sum of monotone terms:
+\begin{equation}\label{eq:Jq-dd-monotone}
+  -J_q''(r) = \frac{2}{\pi}\!\left(\frac{|g_q''(r)|}{r^{1/2}} + \frac{g_q'(r)}{r^{3/2}} - \frac{3\,g_q(r)}{4\,r^{5/2}}\right),
+\end{equation}
+where $g_q'(r) > 0$, $|g_q''(r)| > 0$, and $g_q(r) > 0$, and evaluate across three curvature bands with per-box $r_{\mathrm{hi}} = 2/(1 - y_b)$, choosing $R_0(q)$ so that the tail gain exceeds $40\%$ of $J_q(\infty) - J_q(2)$. This closes all 193 Regime~I sub-intervals cleanly.
+
+\paragraph{Regime II ($q' \in [4, 15.5]$, overcoming the $q = 4/3$ barrier): Partial-Coordinate Kernel $L_q(s_1, r)$.}
+By Theorem~\ref{thm:barrier}(ii), 1D full decoupling is impossible near $q' = 4$; we instead certify $L_q(s_1, r) > J_q(2)$ directly across the entire Case~2c domain via four exact steps:
+\begin{enumerate}[label=(\Alph*),leftmargin=2.2em,itemsep=3pt]
+  \item \textbf{Monotonicity in $r$ on the near-$H_*$ strip ($r \le 3.60$):} Writing $E := (1 - s_1)r \ge 1$ and differentiating $L_q(s_1, r)$ with respect to $r$ cancels $r$ cleanly into the $E$-parameterized integral (Lean~4 theorem \texttt{szarek\_Lq\_r\_cancellation}):
+  \begin{equation}\label{eq:dLq-dr}
+    \frac{\partial L_q}{\partial r}(s_1, r)
+    = -\frac{2(1 - s_1)}{\pi}\int_0^\infty |\tilde\varphi_q(\sqrt{s_1}\,u)|\,|\tilde\varphi_q(v)|^{E-1}
+      \left(|\tilde\varphi_q(v)|\ln|\tilde\varphi_q(v)| - \frac{v}{2}\,\frac{d}{dv}|\tilde\varphi_q(v)|\right)\frac{du}{u^2},
+  \end{equation}
+  where $v = u/\sqrt{r}$. Near $u = 0$, the bracket equals $-B(v) = O(v^4)$ (both $O(1)$ and $O(v^2)$ terms cancel identically!), removing the $u^{-2}$ singularity! Certifying the integral in~\eqref{eq:dLq-dr} to be strictly negative across all feasible $(x, E)$ up to $r = 3.60$ proves $\partial_r L_q(s_1, r) > 0$, reducing the entire strip $r \in [(1 - s_1)^{-1}, 3.60]$ to its two-coordinate boundary $E = 1$, i.e., $r = (1 - s_1)^{-1}$!
+  \item \textbf{Exact Two-Coordinate Gain minus Sign-Flip Penalty at $E = 1$:} At $E = 1$, letting $P(u) := \tilde\varphi_q(\sqrt{s_1}\,u)\tilde\varphi_q(\sqrt{1 - s_1}\,u)$, we decompose
+  \begin{equation}\label{eq:sign-flip}
+    L_q\bigl(s_1, (1 - s_1)^{-1}\bigr) - J_q(2)
+    = \underbrace{\Bigl(\E\bigl|\sqrt{s_1}\,Y_1 + \sqrt{1 - s_1}\,Y_2\bigr| - J_q(2)\Bigr)}_{B(x)}
+    - \underbrace{\frac{4}{\pi}\int_{\{P(u) < 0\}} \frac{|P(u)|}{u^2}\,du}_{C(x)}.
+  \end{equation}
+  By Lemma~\ref{lem:2coord}(ii), $B(x) = J_q(2)\bigl((\frac{(1+x)^a + (1-x)^a}{2})^{1/a} - 1\bigr) \ge c_B\,x^2$ is strictly positive of exact order $\Theta(x^2)$ (since $a \ge 2$). Conversely, $P(u) < 0$ can occur \emph{only} when the interval $[\sqrt{1 - s_1}\,u, \sqrt{s_1}\,u]$ contains a zero $z_k$ of $\tilde\varphi_q$! At any such $u$, the mean-value theorem and AM-GM (Lean~4 theorem \texttt{sign\_flip\_amgm\_bound}) yield
+  \[
+    |P(u)| \le M_k^2\,(u\sqrt{s_1} - z_k)(z_k - u\sqrt{1 - s_1})
+           \le \frac{M_k^2}{4}\,u^2\bigl(\sqrt{s_1} - \sqrt{1 - s_1}\bigr)^2
+           = \frac{M_k^2\,u^2}{4(\sqrt{s_1} + \sqrt{1 - s_1})^2}\,x^2,
+  \]
+  where $M_k = \sup|\tilde\varphi_q'|$ on the zero-crossing cell (and $M_k \le D_q/v$ by 1-IBP). Remarkably, $u^2$ \textbf{cancels identically} against $u^{-2}$, producing an explicit constant $c_C$ with $C(x) \le c_C\,x^2$. On $x \in (0, 0.06]$ we certify $c_B > c_C$ with wide margin; on $x \in [0.06, x_{3.6}]$ we certify $B(x) > C(x)$ directly cell-by-cell.
+  \item \textbf{Middle region $r \in [3.60, 25]$ (Adaptive Recursive Subdivision of $L_q$):} Using adaptive exact-$\Q$ box bisection in $(x, r)$ (pruning infeasible boxes where $s_{1,\mathrm{lo}}^{a_{\mathrm{lo}}} + r_{\mathrm{hi}}^{-a_{\mathrm{lo}}} > 2^{1 - a_{\mathrm{lo}}}$), we certify $L_q(s_1, r) > J_q(2)$ across all feasible boxes on $[3.60, 25]$.
+  \item \textbf{Tail region $r \ge 25$ (Hybrid Gaussian Kernel $L_q(s_1, \infty)$ + Valley Sum):} Combining the quartic bound on $[0, v_0\sqrt{r}]$ with the universal zero-$\rho$ valley sum~\eqref{eq:valley-sum} certifies $L_q(s_1, r) > J_q(2)$ uniformly for all $r \ge 25$.
+\end{enumerate}
+Together with Proposition~\ref{prop:partial-decouple}, Case~1, Cases~2a--2b, and~\cite{Eriksson2026Resilience} for $1 \le q \le 1.01$, this completes the proof of Theorem~\ref{thm:main-szarek}. \qed
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_quartic_and_margins.pdf}
+  \caption{Quartic sub-Gaussian domination and certified exact-$\Q$ margins. \textbf{Left:} Negative excess kurtosis produces an explicit quartic decay margin $\ln\varphi(u) + \frac{1}{2}\sigma^2 u^2 \le -\delta u^4$ on $[0, v_0]$, creating a strictly positive $\Omega(1/r)$ advantage over the Gaussian limit even at exact $p = p_0$ and $q = 4/3$. \textbf{Right:} Certified exact-$\Q$ safety margins across all $24$ Ball sub-intervals on $[26.26, 100]$ and all 390 Szarek sub-intervals on $q' \in [4, 101]$ ($q \in [1.01, 4/3]$). Every margin is strictly positive with zero discretization error.}
+  \label{fig:margins}
+\end{figure}
+
+\section{AST-Pure Exact-\texorpdfstring{$\Q$}{Q} Verification and Constructive Lean~4.36.0 Formalization}\label{sec:verification}
+
+To eliminate any possibility of floating-point rounding error, discretization error, or unverified logical shortcuts, our computational verification follows a two-layer architecture:
+
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+  \item \textbf{AST-Pure Zero-Float Exact-$\Q$ Interval Arithmetic} (\texttt{fp\_iv.py}, \texttt{cert\_ball.py}, \texttt{cert\_szarek.py}, \texttt{verify\_zero\_float.py} in \texttt{src/}): Every real number is enclosed as an exact integer pair $[a, b]$ representing $[a/10^{12}, b/10^{12}]$ with outward integer floor/ceiling rounding (\texttt{//}) at every arithmetic and transcendental operation ($\sqrt{\cdot}, \exp, \ln, x^y, \sin, \cos, \Gamma$, incomplete Gamma). An automated Python AST auditor (\texttt{C01}) rejects every \texttt{ast.Div} (\texttt{/}), \texttt{ast.Pow} (\texttt{**}), and floating-point literal across all four source files: \textbf{0 AST violations}. The resulting JSON certificates (\texttt{ball\_\allowbreak certificate.json}: $24/24$ sub-intervals; \texttt{szarek\_\allowbreak certificate.json}: 390/390 sub-intervals) are sealed by a SHA-256 manifest (\texttt{zero\_\allowbreak float\_\allowbreak manifest.json}) and checked by an independent adversarial \texttt{pytest} suite (\texttt{tests/test\_adversarial.py}, $6/6$ PASS).
+  \item \textbf{Constructive Init-Only Lean~4.36.0 Formalization} (\texttt{lean/ExactThreshold.lean}, \texttt{lean/AuditAxioms.lean}): Eighteen public theorems formalize the algebraic and structural backbones of Theorems~\ref{thm:main-ball}--\ref{thm:quartic} in pure Lean~4.36.0 (\texttt{Init}-only, zero Mathlib, compiled with \texttt{-DwarningAsError=true}):
+  \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+    \item \emph{Theorem~\ref{thm:crossing} (Crossing Uniqueness):} {\footnotesize\raggedright\texttt{ball\_\allowbreak trigamma\_\allowbreak numerator\_\allowbreak identity}, \texttt{ball\_\allowbreak crossing\_\allowbreak strict\_\allowbreak convexity\_\allowbreak term}, \texttt{ball\_\allowbreak endpoint\_\allowbreak slope\_\allowbreak pos}, \texttt{szarek\_\allowbreak strict\_\allowbreak convexity\_\allowbreak cleared}, \texttt{szarek\_\allowbreak crossing\_\allowbreak slope\_\allowbreak gt\_\allowbreak half}.\par}
+    \item \emph{Theorem~\ref{thm:barrier} \& Partial Kernels:} {\footnotesize\raggedright\texttt{szarek\_\allowbreak barrier\_\allowbreak gp\_\allowbreak cancellation}, \texttt{szarek\_\allowbreak barrier\_\allowbreak failure\_\allowbreak certified}, \texttt{linear\_\allowbreak loss\_\allowbreak identity\_\allowbreak cleared}, \texttt{ball\_\allowbreak quadratic\_\allowbreak loss\_\allowbreak identity}, \texttt{szarek\_\allowbreak Lq\_\allowbreak r\_\allowbreak cancellation}, \texttt{sign\_\allowbreak flip\_\allowbreak amgm\_\allowbreak bound}, \texttt{residual\_\allowbreak weight\_\allowbreak sum\_\allowbreak add}, \texttt{two\_\allowbreak coord\_\allowbreak s1\_\allowbreak oms1}.\par}
+    \item \emph{Theorem~\ref{thm:quartic} \& Zero-Gap Gluing:} {\footnotesize\raggedright\texttt{ball\_\allowbreak quartic\_\allowbreak tail\_\allowbreak monotone}, \texttt{szarek\_\allowbreak quartic\_\allowbreak tail\_\allowbreak monotone}, \texttt{ball\_\allowbreak threshold\_\allowbreak coverage\_\allowbreak margin}, \texttt{ball\_\allowbreak zero\_\allowbreak gap\_\allowbreak glue}, \texttt{szarek\_\allowbreak zero\_\allowbreak gap\_\allowbreak glue}.\par}
+  \end{itemize}
+  Running \texttt{lean/AuditAxioms.lean} confirms \textbf{zero \texttt{sorry}}, \textbf{zero \texttt{Classical.choice}}, and \textbf{zero \texttt{Lean.ofReduceBool}} across all $18$ theorems.
+\end{enumerate}
+
+\section{Open Problems}\label{sec:open}
+
+Now that the global optimality of $H_*$ is completely resolved on the exact sharp regimes $p \ge p_0$ and $1 \le q \le 4/3$, several natural frontier questions remain open:
+
+\begin{openproblem}[Exact Extremizers in the Intermediate Regimes $2 < p < p_0$ and $4/3 < q < 2$]
+For $p \in (2, p_0)$ and $q \in (4/3, 2)$, the main diagonal $\frac{1}{\sqrt{n}}(1,\dots,1)^\perp$ strictly beats $H_*$ in sufficiently high dimension~\cite{Oleszkiewicz2003,BartheNaor2002,Konig2024}. Is the main diagonal the global extremizer for all sufficiently large $n$ (or for all $n \ge n_0(p)$), or do intermediate $k$-sparse vectors $\frac{1}{\sqrt{k}}(1,\dots,1,0,\dots,0)$ win for transitional dimensions $3 \le k < n$?
+\end{openproblem}
+
+\begin{openproblem}[Sharp Critical Dimension Curve for Complex Polydisc Slicing in $\ell_p^n(\mathbb{C})$]
+Oleszkiewicz and Pe\l czy\'nski proved the complex analogue of Ball's cube slicing for $\ell_\infty^n(\mathbb{C})$, while Jakimiuk and K\"onig~\cite{JakimiukKonig2025} showed that in contrast to the real case, resilience in $\ell_p^n(\mathbb{C})$ holds for large $p$ in bounded dimensions but fails for sufficiently large $n$ at every finite $p > 2$. Can Partial-Coordinate Kernels and Quartic Sub-Gaussian Domination determine the exact critical dimension curve $n_{\max}(p)$ (and the corresponding sharp threshold in the dual complex projection problem)?
+\end{openproblem}
+
+\begin{openproblem}[Sharp $L_r$-Khintchine Thresholds for $p$-Generalized Gaussian Variables]
+Theorem~\ref{thm:main-szarek} resolves the $L_1$-Khintchine minimal hyperplane problem for the Barthe--Naor family $Y_j$ down to $q = 4/3$. What is the exact threshold $q_0(r)$ for minimizing $\E|\sum_{j=1}^n \theta_j Y_j|^r$ for general $r \in (0, 2)$?
+\end{openproblem}
+
+\appendix
+
+\section{Self-Contained Exact-\texorpdfstring{$\Q$}{Q} Enclosure Formulas and Certified Margin Tables}\label{app:enclosures}
+
+To make every computational step auditable directly from this manuscript, we document the exact analytic enclosure inequalities implemented in \texttt{src/fp\_iv.py}, \texttt{src/cert\_ball.py}, and \texttt{src/cert\_szarek.py}.
+
+\subsection{Outward-Rounded Fixed-Point Interval Engine (\texttt{fp\_iv.py})}
+With scale $\mathrm{FP} = 10^{12}$, every quantity $x \in \R$ is enclosed by an integer interval $[a, b]$ satisfying $a/\mathrm{FP} \le x \le b/\mathrm{FP}$. Multiplication, division, square root, $\exp$, $\ln$, $\sin$, $\cos$, and $\Gamma$ use exact integer Taylor series with certified alternating or geometric remainder bounds and strict outward rounding (\texttt{floor} for lower bounds, \texttt{ceil} for upper bounds). All transcendental constants ($\pi, \ln 2$) are computed from first principles via Machin's formula and exact alternating series.
+
+\subsection{Uniform Parameter Corridors (\texorpdfstring{$\Delta_0, \Delta_1$}{Delta0, Delta1}) and Filon Quadrature}
+
+\paragraph{Ball corridor on $[p_a, p_b]$ with midpoint $p_m = (p_a + p_b)/2$.}
+Using $f_p(t) = \frac{e^{-t^p}}{2\Gamma(1+1/p)}$ and the sign-crossing property of $e^{-t^{p_b}} - e^{-t^{p_a}}$ at $t = 1$, the $L^1$ distance between $f_p$ and $f_{p_m}$ for all $p \in [p_a, p_b]$ is bounded explicitly in closed form by the incomplete Gamma integral $J(p) := \int_0^1 e^{-t^p}\,dt$:
+\begin{multline*}
+  \|f_p - f_{p_m}\|_{L^1} \le \frac{1}{\Gamma(1+1/p_{\min})}\max\Bigl(
+    2\bigl(J(p_b)-J(p_m)\bigr) - \bigl(\Gamma(1+1/p_b)-\Gamma(1+1/p_m)\bigr), \\
+    2\bigl(J(p_m)-J(p_a)\bigr) - \bigl(\Gamma(1+1/p_m)-\Gamma(1+1/p_a)\bigr)
+  \Bigr),
+\end{multline*}
+giving a uniform corridor $|\varphi_p(u) - \varphi_{p_m}(u)| \le \Delta_0$ across all $u \ge 0$ and all $p \in [p_a, p_b]$. On $[0, 16]$, $\varphi_{p_m}(u)$ is evaluated by exact piecewise-linear Filon integration over a $183$-node adaptive $t$-grid concentrated near $t = 1$; beyond $u \ge 16$, two integrations by parts on~\eqref{eq:phi-p} give the exact decay bound $|\varphi_p(u)| \le B_{\mathrm{ibp}}(p)/u^2$ alongside the 1-IBP bound $|\varphi_p(u)| \le (\Gamma(1+1/p)\,u)^{-1}$.
+
+\paragraph{Szarek corridor on $[q'_a, q'_b]$ with midpoint $q'_m = (q'_a + q'_b)/2$.}
+Because $C(q') := q'/\Gamma(1 - 1/q')$ is strictly increasing in $q' \ge 4$ and $h_{q'}(w) = \frac{1}{2} C(q') w^{q'-2} e^{-w^{q'}}$ crosses $h_{q'_m}(w)$ at most twice, we obtain closed-form $L^1$ corridors $|\tilde\varphi_q(u) - \tilde\varphi_{q_m}(u)| \le \Delta_0$ and $|\tilde\varphi'_q(u) - \tilde\varphi'_{q_m}(u)| \le \Delta_1$ uniformly across all $q' \in [q'_a, q'_b]$ and all $u \ge 0$, paired with degree-$52$ Maclaurin enclosures on $[0, 10]$ and piecewise Filon integration on an adaptive $w$-grid concentrated around the peak $w \approx 1$ of width $[-3.5/q'_m, +2.0/q'_m]$.
+
+\paragraph{Boundary-straddling lookup soundness.}
+Whenever a query interval $[v_{\mathrm{lo}}, v_{\mathrm{hi}}]$ straddles the interface $U_{\mathrm{fine}}$ between the fine Maclaurin/Filon table and the coarse Filon table, both \texttt{lookup\_abs\_phi} (Ball) and \texttt{lookup\_abs}/\texttt{lookup\_signed} (Szarek) explicitly split the query into $[v_{\mathrm{lo}}, U_{\mathrm{fine}}]$ and $[U_{\mathrm{fine}}, v_{\mathrm{hi}}]$ and take the exact interval hull, preventing any table-index aliasing.
+
+\subsection{Certified Exact-\texorpdfstring{$\Q$}{Q} Margin Tables}
+
+Table~\ref{tab:ball-certs} lists the exact certified enclosures across all $24$ contiguous sub-intervals covering $p \in [26.26, 100]$ (verbatim from \texttt{certificates/ball\_certificate.json}), and Table~\ref{tab:szarek-certs} summarizes the certified margins across all 390 contiguous sub-intervals covering $q' \in [4, 101]$ ($q \in [1.01, 4/3]$, verbatim from \texttt{certificates/szarek\_certificate.json}).
+
+\begin{table}[t]
+\centering
+\caption{Exact-$\Q$ certified margins across all $24$ contiguous Ball sub-intervals on $p \in [26.26, 100]$ (from \texttt{ball\_certificate.json}; every value is a certified worst-case outer bound, scaled by $10^{-12}$ from exact integers).}
+\label{tab:ball-certs}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$p$-interval & $\alpha_{\mathrm{lo}}$ & $C_{2,\mathrm{hi}}$ & $\max \text{1a}$ & $\max \text{1b}$ & $G_{\mathrm{B}}/4$ & $T_{\mathrm{B}}(4)$ & $\max K_{\mathrm{mid}}$ \\
+\midrule
+$[26.26,\; 26.75]$ & $0.088132$ & $0.384434$ & $-0.018652$ & $-0.008942$ & $0.007399$ & $0.006819$ & $-0.005037$ \\
+$[26.75,\; 27.25]$ & $0.088831$ & $0.387619$ & $-0.018887$ & $-0.009145$ & $0.007394$ & $0.006816$ & $-0.005327$ \\
+$[27.25,\; 27.75]$ & $0.089540$ & $0.390680$ & $-0.019127$ & $-0.009355$ & $0.007388$ & $0.006813$ & $-0.005611$ \\
+$[27.75,\; 28.25]$ & $0.090226$ & $0.393696$ & $-0.019357$ & $-0.009560$ & $0.007383$ & $0.006811$ & $-0.005880$ \\
+$[28.25,\; 28.75]$ & $0.090889$ & $0.396666$ & $-0.019576$ & $-0.009759$ & $0.007378$ & $0.006808$ & $-0.006141$ \\
+$[28.75,\; 29.50]$ & $0.091125$ & $0.402565$ & $-0.019533$ & $-0.009768$ & $0.007369$ & $0.006806$ & $-0.006250$ \\
+$[29.50,\; 30.50]$ & $0.091683$ & $0.409629$ & $-0.019602$ & $-0.009884$ & $0.007359$ & $0.006803$ & $-0.006482$ \\
+$[30.50,\; 31.50]$ & $0.092888$ & $0.415002$ & $-0.019993$ & $-0.010262$ & $0.007350$ & $0.006798$ & $-0.006956$ \\
+$[31.50,\; 32.50]$ & $0.094020$ & $0.420191$ & $-0.020351$ & $-0.010620$ & $0.007342$ & $0.006794$ & $-0.007400$ \\
+$[32.50,\; 34.00]$ & $0.094434$ & $0.430316$ & $-0.020281$ & $-0.010674$ & $0.007327$ & $0.006791$ & $-0.007590$ \\
+$[34.00,\; 36.00]$ & $0.095367$ & $0.442181$ & $-0.020392$ & $-0.010918$ & $0.007311$ & $0.006785$ & $-0.007991$ \\
+$[36.00,\; 38.00]$ & $0.097267$ & $0.451000$ & $-0.020977$ & $-0.011553$ & $0.007298$ & $0.006779$ & $-0.008740$ \\
+$[38.00,\; 41.00]$ & $0.097983$ & $0.467801$ & $-0.020889$ & $-0.011728$ & $0.007277$ & $0.006774$ & $-0.009086$ \\
+$[41.00,\; 44.00]$ & $0.100347$ & $0.479428$ & $-0.021592$ & $-0.012553$ & $0.007262$ & $0.006766$ & $-0.010045$ \\
+$[44.00,\; 48.00]$ & $0.101619$ & $0.497362$ & $-0.021719$ & $-0.012977$ & $0.007242$ & $0.006760$ & $-0.010613$ \\
+$[48.00,\; 52.00]$ & $0.104055$ & $0.510531$ & $-0.022400$ & $-0.013849$ & $0.007227$ & $0.006752$ & $-0.011581$ \\
+$[52.00,\; 56.00]$ & $0.106116$ & $0.522711$ & $-0.022941$ & $-0.014592$ & $0.007214$ & $0.006746$ & $-0.012401$ \\
+$[56.00,\; 61.00]$ & $0.107345$ & $0.539065$ & $-0.023085$ & $-0.015051$ & $0.007198$ & $0.006741$ & $-0.012962$ \\
+$[61.00,\; 66.00]$ & $0.109268$ & $0.551530$ & $-0.023562$ & $-0.015764$ & $0.007186$ & $0.006735$ & $-0.013737$ \\
+$[66.00,\; 72.00]$ & $0.110472$ & $0.567109$ & $-0.023725$ & $-0.016240$ & $0.007172$ & $0.006730$ & $-0.014279$ \\
+$[72.00,\; 78.00]$ & $0.112123$ & $0.579491$ & $-0.024114$ & $-0.016876$ & $0.007162$ & $0.006725$ & $-0.014960$ \\
+$[78.00,\; 85.00]$ & $0.113180$ & $0.594085$ & $-0.024264$ & $-0.017321$ & $0.007150$ & $0.006721$ & $-0.015464$ \\
+$[85.00,\; 92.00]$ & $0.114529$ & $0.605494$ & $-0.024569$ & $-0.017865$ & $0.007141$ & $0.006717$ & $-0.016049$ \\
+$[92.00,\; 100.0]$ & $0.115407$ & $0.617957$ & $-0.024695$ & $-0.018257$ & $0.007131$ & $0.006714$ & $-0.016476$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Summary of exact-$\Q$ certified worst-case margins across all 390 contiguous Szarek sub-intervals on $q' \in [4, 101]$ ($q \in [1.01, 4/3]$, grouped by $q'$-band from \texttt{szarek\_certificate.json}). Every margin is strictly positive across every sub-interval.}
+\label{tab:szarek-certs}
+\footnotesize
+\begin{tabular}{@{}lcrrrrrr@{}}
+\toprule
+$q'$-band & Regime & \# ivs & $\max R_0$ & $\min \text{1b}$ & $\min \text{corner}$ & $\min L_{\mathrm{mid}}$ & $\min L_{\mathrm{tail}}$ \\
+\midrule
+$[4.0,\; 4.6]$ & II & $24$ & $9$ & $1.91\times 10^{-5}$ & $0.106061$ & $7.51\times 10^{-7}$ & $0.003838$ \\
+$[4.6,\; 6.0]$ & II & $28$ & $9$ & $7.41\times 10^{-6}$ & $0.141808$ & $8.16\times 10^{-7}$ & $0.009303$ \\
+$[6.0,\; 10.0]$ & II & $50$ & $11$ & $0.001165$ & $0.223702$ & $0.008080$ & $0.016699$ \\
+$[10.0,\; 15.5]$ & II & $95$ & $9$ & $0.013654$ & $0.351241$ & $0.020006$ & $0.012203$ \\
+$[15.5,\; 22.0]$ & I & $71$ & $14$ & $0.033957$ & $0.084996$ & $2.01\times 10^{-6}$ & $0.007103$ \\
+$[22.0,\; 40.0]$ & I & $47$ & $17$ & $0.015464$ & $0.185287$ & $0.000467$ & $0.010226$ \\
+$[40.0,\; 70.0]$ & I & $45$ & $17$ & $0.014396$ & $0.353816$ & $0.000926$ & $0.013556$ \\
+$[70.0,\; 101.0]$ & I & $30$ & $15$ & $0.018346$ & $0.733330$ & $0.001604$ & $0.015590$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Code and Artifact Availability.}
+All AST-pure exact-$\Q$ certification scripts, the SHA-256-sealed certificates (\texttt{ball\_\allowbreak certificate.json}: \texttt{1d30b83472a887e9...}; \texttt{szarek\_\allowbreak certificate.json}: \texttt{7e787d24ef27d0c1...}), the constructive Init-only Lean~4.36.0 module and axiom auditor, the adversarial \texttt{pytest} suite, and the figure-generation scripts are openly available under the MIT License at \url{https://github.com/lluiseriksson/exact-threshold-ball-szarek}.
+
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{Ball1986}
+K.~Ball,
+\emph{Cube slicing in $\R^n$},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{97} (1986), no.~3, 465--473.
+
+\bibitem{BartheNaor2002}
+F.~Barthe and A.~Naor,
+\emph{Hyperplane projections of the unit ball of $\ell_p^n$},
+Discrete Comput.\ Geom.\ \textbf{27} (2002), no.~2, 215--226.
+
+\bibitem{Eriksson2026Resilience}
+L.~Eriksson,
+\emph{Quantitative resilience of Ball's cube slicing in $\ell_p$ and Szarek's projection inequality for $\ell_q$ balls: Breaking the $10^{15}$ and $1 + 10^{-12}$ barriers},
+AIRR.SCIENCE, \texttt{ARR-2026-67V91J7X9Q9QMT1J} (2026), \url{https://airr.science/papers/ARR-2026-67V91J7X9Q9QMT1J/}.
+
+\bibitem{ENT2024}
+A.~Eskenazis, P.~Nayar, and T.~Tkocz,
+\emph{Resilience of cube slicing in $\ell_p$},
+Duke Math.\ J.\ \textbf{173} (2024), no.~17, 3377--3412.
+
+\bibitem{Haagerup1981}
+U.~Haagerup,
+\emph{The best constants in the Khintchine inequality},
+Studia Math.\ \textbf{70} (1981), no.~3, 231--283.
+
+\bibitem{JakimiukKonig2025}
+J.~Jakimiuk and H.~K\"onig,
+\emph{Maximal sections of the unit ball of $\ell_p^n(\mathbb{C})$ for $p > 2$},
+Studia Math.\ (2025), arXiv:2402.12552.
+
+\bibitem{Konig2024}
+H.~K\"onig,
+\emph{On hyperplane sections and projections in $\ell_p^n$},
+Banach J.\ Math.\ Anal.\ \textbf{18} (2024), arXiv:2403.14456.
+
+\bibitem{Konig2025}
+H.~K\"onig,
+\emph{On maximal hyperplane sections of the unit ball of $\ell_p$ for $p > 2$},
+Adv.\ Oper.\ Theory \textbf{10} (2025), Article~15, arXiv:2409.06432.
+
+\bibitem{MeyerPajor1988}
+M.~Meyer and A.~Pajor,
+\emph{Sections of the unit ball of $L_p^n$},
+J.\ Funct.\ Anal.\ \textbf{80} (1988), no.~1, 109--123.
+
+\bibitem{NazarovPodkorytov2000}
+F.~L.~Nazarov and A.~N.~Podkorytov,
+\emph{Ball, Haagerup, and distribution functions},
+in \emph{Complex Analysis, Operators, and Related Topics}, Oper.\ Theory Adv.\ Appl., vol.~113, Birkh\"auser, Basel, 2000, pp.~247--267.
+
+\bibitem{Oleszkiewicz2003}
+K.~Oleszkiewicz,
+\emph{On $p$-pseudostable random variables, Rosenthal spaces and $\ell_p^n$ ball slicing},
+in \emph{Geometric Aspects of Functional Analysis}, Lecture Notes in Math., vol.~1807, Springer, Berlin, 2003, pp.~188--210.
+
+\bibitem{Szarek1976}
+S.~J.~Szarek,
+\emph{On the best constants in the Khinchin inequality},
+Studia Math.\ \textbf{58} (1976), no.~2, 197--208.
+
+\bibitem{TangTkocz2026}
+C.~Tang and T.~Tkocz,
+\emph{Szarek and Ball made simple},
+arXiv:2610.28384 (2026).
+
+\end{thebibliography}
+}
+
+\end{document}
