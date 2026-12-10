@@ -616,7 +616,7 @@ def verify_szarek_subinterval(args) -> dict:
     # Table parameters:
     # Regime II (q' in [4, 15.5]): U_MAX = 84 for q' >= 14 else (72 for q' >= 12.5 else (64 for q' >= 10 else (56 for q' >= 8 else (36 for q' >= 5 else 24)))), S = 24
     # Regime I (q' in [15.5, 101]): U_MAX = 30, S = 24 (with degree-52 Maclaurin on [0, 10]!)
-    U_MAX = (84 if qp_a_num >= 14 * qp_a_den else (72 if qp_a_num >= 125 * qp_a_den // 10 else (64 if qp_a_num >= 10 * qp_a_den else (56 if qp_a_num >= 8 * qp_a_den else (36 if qp_a_num >= 5 * qp_a_den else 24))))) if is_reg2 else 30
+    U_MAX = (84 if qp_a_num >= 14 * qp_a_den else (72 if qp_a_num >= 125 * qp_a_den // 10 else (64 if qp_a_num >= 10 * qp_a_den else (56 if qp_a_num >= 8 * qp_a_den else 36)))) if is_reg2 else 30
     S = 24
     U_FINE = 6
     S_FINE = 120
@@ -1232,13 +1232,13 @@ def verify_szarek_subinterval(args) -> dict:
                         acc_hi += (((wt_iv[0] * br_hi) // FP) * w_u2_lo) // FP
                 assert acc_hi < 0, f"[{qp_a_num}/{qp_a_den}] Reg II dL/dr failed ix={ix} (x=[{xa},{xb}]), E=[{Ea},{Eb}]: acc_hi={acc_hi}"
 
-        # (B)-(C) Part 1: Quadratic x^2 bound on x in (0, 0.06]
+        # (B)-(C) Part 1: Exact 1/(2a) = 1/q' quadratic x^2 bound on x in (0, 0.03]
+        # Universal Taylor bound: for all a >= 2 and x in [0, x0], ((1+x)^{a-2}+(1-x)^{a-2})/2 >= 1 - x0^2/2
         a_lo = a_lo_iv[0]
-        a_hi = a_hi_iv[1]
-        ratio_lin_lo = ((a_lo - FP) >> 1) - (FP // 2000)
-        c2_hi = (mul_pos_iv((a_hi, a_hi), (a_hi - FP, a_hi - FP))[1] >> 1)
-        z_true_hi = mul_pos_iv((c2_hi, c2_hi), mul_pos_iv(x0_iv, x0_iv))[1]
-        B_coeff_lo = mul_pos_iv((J2_iv[0], J2_iv[0]), mul_pos_iv((ratio_lin_lo, ratio_lin_lo), (FP - (z_true_hi >> 1) - 1, FP - (z_true_hi >> 1) - 1)))[0]
+        g_half_lo = FP - (((x0_iv[1] * x0_iv[1]) // (2 * FP)) + 1)
+        w_max = ((pow_iv((FP + x0_iv[1], FP + x0_iv[1]), a_hi_iv)[1] + pow_iv((FP - x0_iv[0], FP - x0_iv[0]), a_hi_iv)[1] + 1) >> 1) - FP
+        qtr_am1 = (a_lo - FP) >> 2
+        B_coeff_lo = mul_pos_iv((J2_iv[0], J2_iv[0]), mul_pos_iv((qtr_am1, qtr_am1), mul_pos_iv((g_half_lo, g_half_lo), (FP - (w_max >> 1) - 1, FP - (w_max >> 1) - 1))))[0]
 
         s1_max = (FP + x0_iv[1] + 1) >> 1
         oms1_min = FP - s1_max
@@ -1257,15 +1257,21 @@ def verify_szarek_subinterval(args) -> dict:
             v_hi = -((-(sq_s1_hi * ub)) // FP)
             if v_hi >= U_MAX * FP:
                 has_zero = True
-            else:
-                p_rng = lookup_signed(v_lo, v_hi, cells0)
-                has_zero = (p_rng[0] <= 0 <= p_rng[1])
-            if has_zero:
                 d_bd = corr["M1_hi"]
                 if v_lo > 0:
                     d_ibp = div_iv((corr["Dq_hi"], corr["Dq_hi"]), (v_lo, v_lo))[1]
                     if d_ibp < d_bd:
                         d_bd = d_ibp
+            else:
+                p_rng = lookup_signed(v_lo, v_hi, cells0)
+                has_zero = (p_rng[0] <= 0 <= p_rng[1])
+                if has_zero:
+                    d_bd = abs_iv(lookup_signed(v_lo, v_hi, cells1))[1]
+                    if v_lo > 0:
+                        d_ibp = div_iv((corr["Dq_hi"], corr["Dq_hi"]), (v_lo, v_lo))[1]
+                        if d_ibp < d_bd:
+                            d_bd = d_ibp
+            if has_zero:
                 d_bd2 = -((-(d_bd * d_bd)) // FP)
                 C_zero_hi += -((-d_bd2) // S)
         C_zero_hi = div_iv((C_zero_hi, C_zero_hi), mul_pos_iv(PI_IV, (sq_sum2_lo, sq_sum2_lo)))[1]
@@ -1273,7 +1279,7 @@ def verify_szarek_subinterval(args) -> dict:
         assert B_coeff_lo > C_tot_hi, f"[{qp_a_num}/{qp_a_den}] Reg II (B)-(C) small-x failed: B={B_coeff_lo} <= C={C_tot_hi}"
         min_corner_margin = B_coeff_lo - C_tot_hi
 
-        # (B)-(C) Part 2: Direct zero-singularity sign-flip check on x in [0.06, x_36_hi]!
+        # (B)-(C) Part 2: Direct zero-singularity sign-flip check on x in [0.03, x_36_hi] with exact 1/q' = 1/(2a)!
         if x_36_hi > x0_iv[0]:
             n_bc = max(4, ((x_36_hi - x0_iv[0]) * 50) // FP + 1)
             for ibc in range(n_bc):
@@ -1282,7 +1288,7 @@ def verify_szarek_subinterval(args) -> dict:
                 p_plus = pow_iv((FP + xa, FP + xa), a_lo_iv)
                 p_minus = pow_iv((FP - xa, FP - xa), a_lo_iv)
                 avg = ((p_plus[0] + p_minus[0]) >> 1, (p_plus[1] + p_minus[1] + 1) >> 1)
-                B_lo = mul_pos_iv((J2_iv[0], J2_iv[0]), sub_iv(pow_iv(avg, div_iv((FP, FP), a_lo_iv)), (FP, FP)))[0]
+                B_lo = mul_pos_iv((J2_iv[0], J2_iv[0]), sub_iv(pow_iv(avg, div_iv((FP, FP), qp_lo)), (FP, FP)))[0]
                 s1_iv = ((FP + xa) >> 1, ((FP + xb + 1) >> 1))
                 oms1_iv = sub_iv((FP, FP), s1_iv)
                 sq1, sq2 = sqrt_iv(s1_iv), sqrt_iv(oms1_iv)
