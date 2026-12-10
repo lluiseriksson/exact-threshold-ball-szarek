@@ -1,7 +1,7 @@
 # Exact-Threshold Resolution of Ball's $\ell_p$ Cube Slicing and Szarek's $\ell_q$ Projection Inequalities
 
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden)
-**Paper:** [`ARR-2026-0TM06P5GP89B3A96`](https://airr.science/papers/ARR-2026-0TM06P5GP89B3A96/)
+**Paper:** [`ARR-2026-01JKW1Z0S29J8V1K`](https://airr.science/papers/ARR-2026-01JKW1Z0S29J8V1K/)
 **Companion asymptotic regime paper ($p \ge 100$, $1 \le q \le 1.01$):** [`ARR-2026-67V91J7X9Q9QMT1J`](https://airr.science/papers/ARR-2026-67V91J7X9Q9QMT1J/)
 
 ## Summary of Results
