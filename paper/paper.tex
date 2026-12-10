@@ -176,7 +176,7 @@ Let $\varphi \in \{\varphi_p, \tilde\varphi_q\}$ have variance $\sigma^2 = m_2$ 
 \end{equation}
 yielding complete large-$r$ closure across all finite $r \ge R_0$:
 \begin{enumerate}[label=(\roman*),leftmargin=2.2em,itemsep=2pt]
-  \item \textbf{Ball ($p \in [26.26, 100]$, $R_0 = 4$):} With $\rho_p := \sup_{v \ge 3}|\varphi_p(v)| \le 1/4$, for every finite $r \ge 4$ and every $p \in [26.26, 100]$,
+  \item \textbf{Ball ($p \in [26.26, 100]$, $R_0 = 4$):} With $\rho_p := \sup_{v \in [3, 5]}|\varphi_p(v)| \le 1/4$ and $|\varphi_p(v)| \le (\Gamma(1+1/p)\,v)^{-1}$ for $v \ge 5$, for every finite $r \ge 4$ and every $p \in [26.26, 100]$,
   \[
     I_p(r) \le I_p(\infty) - \frac{G_{\mathrm{B}}(p)}{r} + T_{\mathrm{B}}(p, r) < I_p(\infty),
   \]
@@ -185,7 +185,7 @@ yielding complete large-$r$ closure across all finite $r \ge R_0$:
   \[
     J_q(r) \ge J_q(\infty) + \frac{G_{\mathrm{S}}(q)}{r} - \frac{2\,\rho_q^r}{\pi v_0\sqrt{r}} > J_q(\infty) \ge J_q(2)
   \]
-  for all finite $r \ge R_0(q) \in \{8, 9\}$, because $2 R_0 \ln(1/\rho_q) \ge 7.04 > 1$ (making $r \mapsto \sqrt{r}\,\rho_q^r$ strictly decreasing for all $r \ge R_0$) and $G_{\mathrm{S}}(q)/R_0 > \frac{2\rho_q^{R_0}}{\pi v_0\sqrt{R_0}}$ (with the right-hand side bounded above by $0.00277$). At exact $q = 4/3$ ($\rho_{4/3} \le 0.6180$, $v_0 \ge 1.917$), this certifies $J_{4/3}(r) > J_{4/3}(\infty) = J_{4/3}(2)$ for every finite $r \ge R_0(4/3) = 8$.
+  for all finite $r \ge R_0(q)$ (specifically $R_0 = 8$ on $[4.000, 4.075]$ where $\rho_q \le 0.6258$, and $R_0 = 9$ on $[4.075, 4.200]$ where $\rho_q \le 0.6441$), because $2 R_0 \ln(1/\rho_q) \ge 7.04 > 1$ (making $r \mapsto \sqrt{r}\,\rho_q^r$ strictly decreasing for all $r \ge R_0$) and $G_{\mathrm{S}}(q)/R_0 > \frac{2\rho_q^{R_0}}{\pi v_0\sqrt{R_0}}$ (with the right-hand side bounded above by $0.00277$ on $[4.000, 4.075]$ with $R_0 = 8$ and by $0.00215$ on $[4.075, 4.200]$ with $R_0 = 9$). At exact $q = 4/3$ ($\rho_{4/3} \le 0.6180$, $v_0 \ge 1.917$), this certifies $J_{4/3}(r) > J_{4/3}(\infty) = J_{4/3}(2)$ for every finite $r \ge R_0(4/3) = 8$.
   \item \textbf{Szarek Branch~(a) --- Positive-gap regime (all remaining $382$ sub-intervals $q' \in [4.200, 101]$, covering both upper Regime~II $[4.200, 15.5]$ and all of Regime~I $[15.5, 101]$):} Here the Gaussian gap $\Delta(q) := J_q(\infty) - J_q(2) > 0$ is a strictly positive constant ($\Delta(q) \ge 0.0022$ on $[4.2, 6.0]$, $\Delta(q) \ge 0.0202$ on $[6.0, 10.0]$, $\Delta(q) \ge 0.0436$ on $[10.0, 15.5]$, and $\Delta(q) \ge 0.0587$ on $[15.5, 101]$). Defining the certified valley weight $W_{\mathrm{val}}(q) := \int_{\{v \ge v_0 : |\tilde\varphi_q(v)| \le 4/5\}} v^{-2}\,dv \in (0, 1/v_0]$, we have for every $r \ge R_0(q)$ ($R_0(q) \le 11$ in Regime~II and $R_0(q) \le 17$ in Regime~I),
   \begin{gather*}
     J_q(r) \ge J_q(\infty) - \min\!\left(\frac{2\,\rho_q^r}{\pi v_0\sqrt{r}},\; D_{\mathrm{val}}(q, r)\right) > J_q(2), \\
@@ -601,7 +601,7 @@ By Theorem~\ref{thm:barrier}(ii), 1D full decoupling fails near $q' = 4$; we ins
     with $c_{C,\mathrm{tail}} := \frac{D_q^2}{\pi(1 - s_1)(\sqrt{s_1} + \sqrt{1 - s_1})^2 U_{\max}} < \infty$.
   \end{itemize}
   On $x \in (0, 0.06]$ we certify $c_B > c_{C,\mathrm{win}} + c_{C,\mathrm{tail}}$ uniformly across all 197 Regime~II sub-intervals ($\min(c_B - c_C) \ge 0.04827$, with $+0.07924$ at $q' = 4.0$); on $x \in [0.06, x_{3.6}]$ we certify $B(x) > C(x)$ directly cell-by-cell with exact exponent $1/(2a) = 1/q'$.
-  \item \textbf{Middle region $r \in [3.60, 25]$ (Adaptive Recursive Subdivision of $L_q$):} Partitioning $x \in [0, x_{\max}(a)]$ into $24$ sub-intervals and $r \in [3.60, 25]$ into $18$ cells, pruning strictly infeasible boxes where $s_{1,\mathrm{lo}}^{a_{\mathrm{lo}}} + r_{\mathrm{hi}}^{-a_{\mathrm{lo}}} > 2^{1 - a_{\mathrm{lo}}}$, and applying adaptive exact-$\Q$ box bisection (depth $\le 4$), we certify $L_q(s_1, r) > J_q(2)$ across every feasible box.
+  \item \textbf{Middle region $r \in [3.60, 25]$ (Adaptive Recursive Subdivision of $L_q$):} Partitioning $x \in [0, x_{\max}(a)]$ into $24$ sub-intervals and $r \in [3.60, 25]$ into $18$ cells, pruning boxes that are strictly infeasible \emph{uniformly for all $a \in [a_{\mathrm{lo}}, a_{\mathrm{hi}}]$} via $(2 s_{1,\mathrm{lo}})^{a_{\mathrm{lo}}} + (2/r_{\mathrm{hi}})^{a_{\mathrm{hi}}} > 2$ (valid since $2 s_{1,\mathrm{lo}} > 1$ increases with $a$ while $2/r_{\mathrm{hi}} < 1$ decreases with $a$), and applying adaptive exact-$\Q$ box bisection (depth $\le 4$, with the same uniform-in-$a$ pruning on every child box), we certify $L_q(s_1, r) > J_q(2)$ across every feasible box.
   \item \textbf{Tail region $r \ge 25$ (Hybrid Gaussian Kernel $L_q(s_1, \infty)$ + Exponential Side-Lobe Bound):} Since $|\tilde\varphi_q(u/\sqrt{r})|^{(1 - s_1)r} \le e^{-\frac{1}{2}(1 - s_1)m_2 u^2}$ on $[0, v_0\sqrt{r}]$ and $|\tilde\varphi_q(u/\sqrt{r})| \le \rho_q \le 0.9735 < 1$ on $[v_0\sqrt{r}, \infty)$, exact cancellation of $1/u^2$ between $L_q(s_1, r)$ and $L_q(s_1, \infty)$ gives, for every $r \ge R_c := 25$,
   \[
     L_q(s_1, r) \ge L_q(s_1, \infty) - \frac{2\,\rho_q^{(1 - s_1)r}}{\pi v_0\sqrt{r}}
@@ -691,8 +691,8 @@ Using $\Phi_p''(r) = -\frac{1}{2r^2} + \Var_{w_r}(\ln|\varphi_p|) \le \inf_{c \i
 \]
 For $y \in (0, 1/200]$, dividing by $x^2$ uses $y - x \ge (a - 1)x^2$ directly to reduce to a single strictly negative constant inequality $(a - 1)\alpha_{\mathrm{lo}} > C_{2,\mathrm{s}}(1 + (1 + x_{\max})^2)$. On $y \in [1/200, 106/1000]$ ($r \in [2.01, 2.2371]$) and on the integral-drop sub-band $r \in [2.235, 2.50]$, we evaluate the cumulative lower drop $\Phi_p(2) - \Phi_p(r_k) = \int_2^{r_k} (-\Phi_p'(t))\,dt$ on a uniform grid $r_k = 2 + k/200$ using the Plancherel-subtraction denominator $\int_0^\infty |\varphi_p(v)|^t\,dv = \frac{\pi}{\sqrt{2}}I_p(2) - \int_0^\infty |\varphi_p(v)|^2(1 - |\varphi_p(v)|^{t-2})\,dv$, and certify $(1 - s_1)(\Phi_p(2) - \Phi_p(r_k)) > \alpha_{\mathrm{hi}} x + C_{2,\mathrm{b}}\frac{x^2}{1+x}$ on every grid cell; on the remaining strip $r \in [2.50, 3.80]$, we certify $(1 - s_1)(\Phi_p(2) - \sup_{r \in [2.50, 3.80]} \Phi_p(r)) > \alpha_{\mathrm{hi}} x_{\max} + C_{2,\mathrm{b}}\frac{x_{\max}^2}{1+x_{\max}}$.
 
-\paragraph{Szarek Regime~II near-$H_*$ ($x \in (0, 0.06]$, $r \in [(1 - s_1)^{-1}, 3.60]$).}
-In Step~(A), $\partial_r L_q > 0$ reduces $r \in [(1 - s_1)^{-1}, 3.60]$ to $E = 1$ ($r = (1 - s_1)^{-1}$). On $x \in (0, 0.06]$, letting $h(x) := \frac{(1+x)^a + (1-x)^a}{2} = 1 + w$, we have $h''(x) = a(a-1)\frac{(1+x)^{a-2} + (1-x)^{a-2}}{2} \ge a(a-1)(1 - \frac{x_0^2}{2})$ for all $a \ge 2$ and $x \in [0, x_0]$, whence $w \ge \frac{a(a-1)}{2}(1 - \frac{x_0^2}{2})x^2$. Raising $(1 + w)$ to the exact power $\frac{1}{2a} = \frac{1}{q'}$ via $(1 + w)^{\alpha} - 1 \ge \alpha w(1 - \frac{w_{\max}}{2})$ cancels $a$ identically and yields the exact constant $c_B = J_q(2)\,\frac{a-1}{4}(1 - \frac{x_0^2}{2})(1 - \frac{w_{\max}}{2})$, against $c_C = c_{C,\mathrm{win}} + c_{C,\mathrm{tail}}$ independent of $x$. Across all 197 Regime~II sub-intervals we certify $c_B - c_C \ge 0.048270 > 0$ (e.g., $+0.079237$ at $q' = 4.0$ and $+0.048270$ at $q' = 15.5$).
+\paragraph{Szarek Regime~II near-$H_*$ ($x \in (0, x_0]$ with $x_0 := 0.06$, $r \in [(1 - s_1)^{-1}, 3.60]$).}
+In Step~(A), $\partial_r L_q > 0$ reduces $r \in [(1 - s_1)^{-1}, 3.60]$ to $E = 1$ ($r = (1 - s_1)^{-1}$). On $x \in (0, x_0]$ ($x_0 = 0.06$), letting $h(x) := \frac{(1+x)^a + (1-x)^a}{2} = 1 + w$, we have $h''(x) = a(a-1)\frac{(1+x)^{a-2} + (1-x)^{a-2}}{2} \ge a(a-1)(1 - x_0^2/2)$ for all $a \ge 2$ and $x \in [0, x_0]$ (since for $a \ge 3$ convexity gives $\ge 1$, while for $a \in [2, 3]$ Taylor expansion yields $\ge 1 - \frac{1}{8}(1 + (1-x_0)^{-2})x_0^2 > 1 - x_0^2/2$), whence $w \ge \frac{a(a-1)}{2}(1 - x_0^2/2)x^2$. Raising $(1 + w)$ to the exact power $\frac{1}{2a} = \frac{1}{q'}$ via $(1 + w)^{\alpha} - 1 \ge \alpha w(1 - w_{\max}/2)$ cancels $a$ identically and yields the exact constant $c_B = J_q(2)\,\frac{a-1}{4}(1 - x_0^2/2)(1 - w_{\max}/2)$, against $c_C = c_{C,\mathrm{win}} + c_{C,\mathrm{tail}}$ independent of $x$. Across all 197 Regime~II sub-intervals we certify $c_B - c_C \ge 0.048270 > 0$ (e.g., $+0.079237$ at $q' = 4.0$ and $+0.048270$ at $q' = 15.5$).
 
 \subsection{Certified Exact-\texorpdfstring{$\Q$}{Q} Margin Tables}
 
@@ -766,10 +766,10 @@ For the reader's convenience in verifying Corollary~\ref{cor:zero-gap}, we summa
 \end{enumerate}
 
 \paragraph{Code and Artifact Availability.}
-All AST-pure exact-$\Q$ certification scripts, the SHA-256-sealed certificates, the constructive Init-only Lean~4.36.0 module and axiom auditor, the adversarial \texttt{pytest} suite, and the figure-generation scripts are openly available under the MIT License at \url{https://github.com/lluiseriksson/exact-threshold-ball-szarek} (tag \texttt{v1.1.0}). Full 64-character SHA-256 checksums:
+All AST-pure exact-$\Q$ certification scripts, the SHA-256-sealed certificates, the constructive Init-only Lean~4.36.0 module and axiom auditor, the adversarial \texttt{pytest} suite, and the figure-generation scripts are openly available under the MIT License at \url{https://github.com/lluiseriksson/exact-threshold-ball-szarek} (tag \texttt{v1.1.1}). Full 64-character SHA-256 checksums:
 \begin{itemize}[leftmargin=1.8em,itemsep=1pt]
   \item \texttt{ball\_certificate.json}: {\footnotesize\texttt{1d30b83472a887e9b92b3bb1cb56b2a58e44ec7f9f49bc1872bafec63dc080dd}}
-  \item \texttt{szarek\_certificate.json}: {\footnotesize\texttt{7a936a364bda1e539dc0afb053f64f12be37e27c80634d47b993d655f7002de1}}
+  \item \texttt{szarek\_certificate.json}: {\footnotesize\texttt{9bd384fbe6f95213bc3b51e33d214df3e3815b8c08145a6f2ac47d176032c1ec}}
 \end{itemize}
 
 {\raggedright
