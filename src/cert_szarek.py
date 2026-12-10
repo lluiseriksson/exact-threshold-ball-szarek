@@ -1401,6 +1401,8 @@ def verify_szarek_subinterval(args) -> dict:
             return div_iv((2 * (acc + tail_lo), 2 * (acc + tail_lo)), PI_IV)[0]
 
         def cert_Lq_box(s1_iv, r_iv, depth: int = 0) -> int:
+            if pow_iv((2 * s1_iv[0], 2 * s1_iv[0]), a_lo_iv)[0] + pow_iv(div_iv((2 * FP, 2 * FP), (r_iv[1], r_iv[1])), a_hi_iv)[0] > 2 * FP:
+                return 10 * FP  # Strictly infeasible uniformly for all (s1, r, a) in sub-box!
             Lq_lo = eval_Lq_lo(s1_iv, r_iv)
             diff_m = Lq_lo - J2_iv[1]
             if diff_m > 0:
@@ -1439,13 +1441,15 @@ def verify_szarek_subinterval(args) -> dict:
             assert diff_t > 0, f"[{qp_a_num}/{qp_a_den}] S5 Tail failed ix={ix}: diff={diff_t}"
             if diff_t < min_L_tail_diff:
                 min_L_tail_diff = diff_t
-            # (b) Middle r in [3.60, Rc]: skip INFEASIBLE boxes where s1_lo^a_lo + r_hi^{-a_lo} > 2^{1 - a_lo}!
-            s1_lo_a = pow_iv((s1_iv[0], s1_iv[0]), a_lo_iv)[0]
+            # (b) Middle r in [3.60, Rc]: skip INFEASIBLE boxes uniformly in a:
+            # Since 2*s1_lo > 1 (increasing in a) and 2/r_hi < 1 (decreasing in a),
+            # (2*s1)^a + (2/r)^a >= (2*s1_lo)^a_lo + (2/r_hi)^a_hi for all (s1, r, a) in box!
+            two_s1_lo_a = pow_iv((2 * s1_iv[0], 2 * s1_iv[0]), a_lo_iv)[0]
             for ir in range(len(r_edges_mid) - 1):
                 r_iv = (r_edges_mid[ir][0], r_edges_mid[ir + 1][1])
-                r_hi_ma = pow_iv((r_iv[1], r_iv[1]), neg_iv(a_lo_iv))[0]
-                if s1_lo_a + r_hi_ma > two_1ma_hi:
-                    continue  # Strictly infeasible (s1^a + r^{-a} > 2^{1-a} for all (x, r, a) in box)!
+                two_div_rhi = div_iv((2 * FP, 2 * FP), (r_iv[1], r_iv[1]))
+                if two_s1_lo_a + pow_iv(two_div_rhi, a_hi_iv)[0] > 2 * FP:
+                    continue  # Strictly infeasible uniformly for all (s1, r, a) in box!
                 diff_m = cert_Lq_box(s1_iv, r_iv)
                 assert diff_m > 0, f"[{qp_a_num}/{qp_a_den}] S5 Mid failed ix={ix}, ir={ir}: diff={diff_m}"
                 if diff_m < min_L_mid_diff:
